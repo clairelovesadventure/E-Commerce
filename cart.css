@@ -1,0 +1,43 @@
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 40px 0;
+}
+
+.cart-table th, .cart-table td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+}
+
+.cart-table th {
+    background-color: #f4f4f4;
+}
+
+.cart-table td img {
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.cart-table td input[type="number"] {
+    width: 60px;
+    padding: 5px;
+}
+
+.cart-summary {
+    text-align: right;
+    margin: 20px 0;
+}
+
+.cart-summary p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-summary button {
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}

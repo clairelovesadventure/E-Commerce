@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-commerce Platform Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="index.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our E-commerce Platform</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product-detail.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <h2>Latest Promotions</h2>
+            <button onclick="shopNow()">Shop Now</button>
+        </section>
+
+        <section class="products">
+            <h2>Popular Products</h2>
+            <div class="product-list">
+                <!-- Product item example -->
+                <div class="product-item">
+                    <img src="product1.jpg" alt="Product 1">
+                    <h3>Product Name 1</h3>
+                    <p>¥99.00</p>
+                    <button onclick="addToCart()">Add to Cart</button>
+                </div>
+                <div class="product-item">
+                    <img src="product2.jpg" alt="Product 2">
+                    <h3>Product Name 2</h3>
+                    <p>¥199.00</p>
+                    <button onclick="addToCart()">Add to Cart</button>
+                </div>
+                <!-- More product items -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 E-commerce Platform</p>
+    </footer>
+</body>
+</html>
