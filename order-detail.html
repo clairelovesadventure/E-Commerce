@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Details - E-commerce Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="order-detail.css">
+    <script src="public.js" defer></script>
+    <script src="order-detail.js" defer></script>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <h2>Order Details</h2>
+
+        <section class="order-info">
+            <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+            <p><strong>Order Date:</strong> <span id="order-date"></span></p>
+        </section>
+
+        <section class="billing-info">
+            <h3>Billing Information</h3>
+            <p><strong>Full Name:</strong> <span id="billing-name"></span></p>
+            <p><strong>Email:</strong> <span id="billing-email"></span></p>
+            <p><strong>Phone:</strong> <span id="billing-phone"></span></p>
+            <p><strong>Address:</strong> <span id="billing-address"></span></p>
+            <p><strong>City:</strong> <span id="billing-city"></span></p>
+            <p><strong>Postal Code:</strong> <span id="billing-postal-code"></span></p>
+            <p><strong>Country:</strong> <span id="billing-country"></span></p>
+        </section>
+
+        <section class="order-summary">
+            <h3>Order Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="order-items-body">
+                    <!-- JS dynamically fills this -->
+                </tbody>
+            </table>
+
+            <p><strong>Subtotal:</strong> ¥<span id="subtotal"></span></p>
+            <p><strong>Shipping Fee:</strong> ¥<span id="shipping-fee"></span></p>
+            <p><strong>Total:</strong> ¥<span id="total-price"></span></p>
+        </section>
+
+        <button onclick="goBackToOrders()" class="btn">Back to Orders</button>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+</html>

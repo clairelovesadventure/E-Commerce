@@ -55,14 +55,6 @@
     }
 
     window.viewOrderDetails = function(orderId) {
-        const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
-        const order = allOrders[orderId];
-
-        if (order) {
-            sessionStorage.setItem("currentOrder", JSON.stringify(order));
-            window.location.href = "order-details.html";
-        } else {
-            alert("Order not found.");
-        }
+        window.location.href = `order-detail.html?order_id=${orderId}`;
     }
 })();

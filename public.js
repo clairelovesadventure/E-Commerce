@@ -43,11 +43,11 @@
         const headerPlaceholder = document.getElementById("header-placeholder");
     
         if (headerPlaceholder) {
-            const username = sessionStorage.getItem("loggedInUser");
-    
+            const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser")) || {};
+            const username = loggedInUser["username"];
             const headerHTML = `
                 <header>
-                    <h1>Welcome to Our E-commerce Platform</h1>
+                    <h1>Welcome to Our E-Commerce Platform</h1>
                     <nav>
                         <ul>
                             <li><a href="index.html">Home</a></li>
@@ -98,14 +98,14 @@
         document.getElementById("product-name").textContent = product.name;
         document.getElementById("product-price").textContent = `¥${product.price.toFixed(2)}`;
         document.getElementById("product-description").textContent = product.description;
-    
+
         const mainImage = document.getElementById("main-image");
         mainImage.src = product.images[0];
         mainImage.alt = product.name;
-    
+
         const thumbnailContainer = document.querySelector(".thumbnail-images");
         thumbnailContainer.innerHTML = "";
-    
+
         product.images.forEach((src, index) => {
             const thumbnail = document.createElement("img");
             thumbnail.src = src;
@@ -216,6 +216,11 @@
         if (cartCountElement) {
             cartCountElement.textContent = cartItemCount;
         }
+    }
+
+    window.getIdFromUrl = function(id) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(id);
     }
 
     window.handleLogout = function(event) {

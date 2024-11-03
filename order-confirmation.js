@@ -10,6 +10,7 @@
     function loadOrderSummary() {
         const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
         localStorage.removeItem("cart");
+        window.updateCartCount();
         let subtotal = 0;
         const orderItemsContainer = document.getElementById("order-items");
         orderItemsContainer.innerHTML = "";

@@ -2,8 +2,8 @@
 
 (function() {
     const user = {
-        username: "cfr",
-        password: "cfr"
+        "username": "cfr",
+        "password": "cfr"
     };
 
     window.addEventListener("load", init);
@@ -24,7 +24,6 @@
         const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser")) || {};
         if (loggedInUser["username"] == username && loggedInUser["password"] === password) {
             alert("Login successful!");
-            sessionStorage.setItem("loggedInUser", username);
             window.location.href = "index.html";
         } else {
             alert("Invalid username or password. Please try again.");

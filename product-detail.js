@@ -4,14 +4,9 @@
     window.addEventListener("load", init);
 
     function init() {
-        const productId = getProductIdFromUrl();
+        const productId = window.getIdFromUrl("product_id");
         window.displayProductDetails(productId);
         initializeThumbnailClickEvents();
-    }
-
-    function getProductIdFromUrl() {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get("product_id");
     }
 
     function initializeThumbnailClickEvents() {
