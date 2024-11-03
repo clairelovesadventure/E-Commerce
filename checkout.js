@@ -4,7 +4,7 @@
     window.addEventListener("load", init);
 
     function init() {
-        calculateOrderSummary();
+        // calculateOrderSummary();
     }
 
     function calculateOrderSummary() {

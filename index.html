@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <title>E-commerce Platform Home</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="index.js"></script>
+    <script src="public.js" defer></script>   
+    <script src="index.js" defer></script>
 </head>
 <body>
     <header>
@@ -12,8 +13,8 @@
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="product-detail.html">Products</a></li>
-                <li><a href="cart.html">Cart</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
                 <li><a href="checkout.html">Checkout</a></li>
             </ul>
         </nav>
@@ -22,26 +23,24 @@
     <main>
         <section class="banner">
             <h2>Latest Promotions</h2>
-            <button onclick="shopNow()">Shop Now</button>
+            <button id="shopNowButton">Shop Now</button>
         </section>
 
         <section class="products">
             <h2>Popular Products</h2>
             <div class="product-list">
-                <!-- Product item example -->
-                <div class="product-item">
-                    <img src="product1.jpg" alt="Product 1">
+                <div class="product-item" data-product-id="1">
+                    <img src="img/img1.png" alt="Product 1">
                     <h3>Product Name 1</h3>
-                    <p>¥99.00</p>
-                    <button onclick="addToCart()">Add to Cart</button>
+                    <p class="price">¥99.00</p>
+                    <button class="addToCartButton">Add to Cart</button>
                 </div>
-                <div class="product-item">
-                    <img src="product2.jpg" alt="Product 2">
+                <div class="product-item" data-product-id="2">
+                    <img src="img/img1.png" alt="Product 2">
                     <h3>Product Name 2</h3>
-                    <p>¥199.00</p>
-                    <button onclick="addToCart()">Add to Cart</button>
+                    <p class="price">¥199.00</p>
+                    <button class="addToCartButton">Add to Cart</button>
                 </div>
-                <!-- More product items -->
             </div>
         </section>
     </main>

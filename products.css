@@ -1,0 +1,41 @@
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.product-item {
+    width: 200px;
+    margin: 15px;
+    text-align: center;
+    border: 1px solid #eee;
+    padding: 20px;
+}
+
+.product-item img {
+    width: 100%;
+    height: auto;
+}
+
+.product-item h3 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.product-item .description {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.product-item .price {
+    color: #e74c3c;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.product-item button {
+    padding: 8px 16px;
+    cursor: pointer;
+}

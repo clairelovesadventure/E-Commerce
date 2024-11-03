@@ -1,42 +1,97 @@
 "use strict";
 
 (function() {
-
     window.addEventListener("load", init);
 
     function init() {
-        updateTotalPrice();
-    };
-
-    function updateSubtotal(element) {
-        let quantity = element.value;
-        let row = element.parentElement.parentElement;
-        let priceText = row.cells[1].innerText;
-        let price = parseFloat(priceText.replace('¥', ''));
-        let subtotalCell = row.querySelector('.subtotal');
-        let subtotal = price * quantity;
-        subtotalCell.innerText = '¥' + subtotal.toFixed(2);
+        loadCartItems();
+        updateCartCount();
         updateTotalPrice();
     }
 
+    // 从 localStorage 加载购物车项并填充到页面中
+    function loadCartItems() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartItemsContainer = document.getElementById("cart-items");
+
+        // 如果 cartItemsContainer 不存在，停止执行
+        if (!cartItemsContainer) {
+            console.error("Cart items container not found");
+            return;
+        }
+
+        cartItemsContainer.innerHTML = "";  // 清空内容
+
+        cart.forEach(item => {
+            const row = document.createElement("tr");
+            row.setAttribute("data-product-id", item.productId);
+
+            row.innerHTML = `
+                <td>
+                    <img src="img/img1.png" alt="${item.productName}">
+                    <span>${item.productName}</span>
+                </td>
+                <td class="price">¥${parseFloat(item.productPrice).toFixed(2)}</td>
+                <td>
+                    <input type="number" value="${item.quantity}" min="1" onchange="updateSubtotal(this)">
+                </td>
+                <td class="subtotal">¥${(item.quantity * item.productPrice).toFixed(2)}</td>
+                <td>
+                    <button onclick="removeItem(this)">Remove</button>
+                </td>
+            `;
+            cartItemsContainer.appendChild(row);
+        });
+    }
+
+    function updateSubtotal(element) {
+        const quantity = element.value;
+        const row = element.closest("tr");
+        const priceText = row.querySelector(".price").innerText;
+        const price = parseFloat(priceText.replace("¥", ""));
+        const subtotalCell = row.querySelector(".subtotal");
+        const subtotal = price * quantity;
+        subtotalCell.innerText = "¥" + subtotal.toFixed(2);
+        updateTotalPrice();
+
+        // 更新 localStorage 中的购物车
+        const productId = row.getAttribute("data-product-id");
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const productIndex = cart.findIndex(item => item.productId === productId);
+        if (productIndex > -1) {
+            cart[productIndex].quantity = parseInt(quantity);
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+    }
+
     function removeItem(button) {
-        let row = button.parentElement.parentElement;
+        const row = button.closest("tr");
+        const productId = row.getAttribute("data-product-id");
+        
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = cart.filter(item => item.productId !== productId);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        
         row.remove();
+        updateCartCount();
         updateTotalPrice();
     }
 
     function updateTotalPrice() {
         let total = 0;
-        let subtotals = document.querySelectorAll('.subtotal');
-        subtotals.forEach(function (subtotalCell) {
-            let subtotalText = subtotalCell.innerText;
-            let subtotal = parseFloat(subtotalText.replace('¥', ''));
+        const subtotals = document.querySelectorAll(".subtotal");
+        subtotals.forEach(subtotalCell => {
+            const subtotalText = subtotalCell.innerText;
+            const subtotal = parseFloat(subtotalText.replace("¥", ""));
             total += subtotal;
         });
-        document.getElementById('total-price').innerText = '¥' + total.toFixed(2);
+        const totalPriceElement = document.getElementById("total-price");
+        if (totalPriceElement) {
+            totalPriceElement.innerText = "¥" + total.toFixed(2);
+        }
     }
 
     function proceedToCheckout() {
-        window.location.href = 'checkout.html';
+        window.location.href = "checkout.html";
     }
 })();
