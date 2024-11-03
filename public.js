@@ -47,11 +47,17 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the page by loading the header and footer.
+   */
   function init() {
     loadHeader();
     loadFooter();
   }
 
+  /**
+   * Loads the header with navigation links, cart count, and user login status.
+   */
   function loadHeader() {
     const headerPlaceholder = document.getElementById("header-placeholder");
 
@@ -85,6 +91,9 @@
     }
   }
 
+  /**
+   * Loads the footer with a copyright notice.
+   */
   function loadFooter() {
     const footerPlaceholder = document.getElementById("footer-placeholder");
 
@@ -99,6 +108,10 @@
     }
   }
 
+  /**
+   * Displays detailed information for a specific product on the product detail page.
+   * @param {string} productId - The ID of the product to display.
+   */
   window.displayProductDetails = function (productId) {
     const product = window.products.find(p => p.id === productId);
 
@@ -137,6 +150,12 @@
     });
   };
 
+  /**
+   * Displays a range of products in a grid layout on the product listing page.
+   * @param {Array} products - Array of product objects to display.
+   * @param {number} startIndex - The start index of products to display.
+   * @param {number} endIndex - The end index of products to display.
+   */
   window.displayProducts = function (products, startIndex, endIndex) {
     const productContainer = document.querySelector(".product-list");
     productContainer.innerHTML = "";
@@ -157,6 +176,9 @@
     });
   };
 
+  /**
+   * Adds click event listeners to product items for navigation to product details.
+   */
   window.handleProductItemClick = function () {
     const productItems = document.querySelectorAll(".product-item");
     productItems.forEach(item => {
@@ -174,6 +196,9 @@
     });
   }
 
+  /**
+   * Adds click event listeners to "Add to Cart" buttons for adding products to the cart.
+   */
   window.handleAddToCartClick = function () {
     const addToCartButtons = document.querySelectorAll(".addToCartButton");
     addToCartButtons.forEach(button => {
@@ -195,6 +220,13 @@
     });
   }
 
+  /**
+   * Adds a product to the cart and updates the cart count.
+   * @param {string} productId - The ID of the product.
+   * @param {string} productName - The name of the product.
+   * @param {number} productPrice - The price of the product.
+   * @param {number} [quantity=1] - The quantity to add.
+   */
   window.addToCart = function (productId, productName, productPrice, quantity = 1) {
     let cart = [];
     try {
@@ -216,6 +248,9 @@
     updateCartCount();
   }
 
+  /**
+   * Updates the cart count displayed in the header.
+   */
   window.updateCartCount = function () {
     let cart = [];
     try {
@@ -231,11 +266,20 @@
     }
   }
 
+  /**
+   * Retrieves a specified parameter value from the URL.
+   * @param {string} id - The name of the parameter to retrieve.
+   * @returns {string|null} - The value of the parameter, or null if not found.
+   */
   window.getIdFromUrl = function (id) {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(id);
   }
 
+  /**
+   * Logs out the user by clearing session data and reloading the page.
+   * @param {Event} event - The click event for logout.
+   */
   window.handleLogout = function (event) {
     event.preventDefault();
     sessionStorage.removeItem("loggedInUser");

@@ -14,6 +14,10 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the cart page by loading cart items, setting up event listeners
+   * for item removal and quantity changes, and updating the total price.
+   */
   function init() {
     loadCartItems();
     const cartItemsContainer = document.getElementById("cart-items");
@@ -33,6 +37,9 @@
     updateTotalPrice();
   }
 
+  /**
+   * Loads cart items from localStorage and populates them in the cart table.
+   */
   function loadCartItems() {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     const cartItemsContainer = document.getElementById("cart-items");
@@ -63,6 +70,10 @@
     });
   }
 
+  /**
+   * Updates the subtotal for an item when its quantity changes and recalculates the total price.
+   * @param {HTMLElement} element - The input element representing the quantity of the item.
+   */
   function updateSubtotal(element) {
     const quantity = element.value;
     const row = element.closest("tr");
@@ -72,8 +83,6 @@
     const subtotal = price * quantity;
     subtotalCell.innerText = "¥" + subtotal.toFixed(2);
     updateTotalPrice();
-
-    // 更新 localStorage 中的购物车
     const productId = row.getAttribute("data-product-id");
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
     const productIndex = cart.findIndex(item => item.productId === productId);
@@ -84,6 +93,10 @@
     window.updateCartCount();
   }
 
+  /**
+   * Removes an item from the cart and updates localStorage and the total price.
+   * @param {HTMLElement} button - The button element clicked to remove the item.
+   */
   function removeItem(button) {
     const row = button.closest("tr");
     const productId = row.getAttribute("data-product-id");
@@ -97,6 +110,9 @@
     updateTotalPrice();
   }
 
+  /**
+   * Recalculates and updates the total price based on item subtotals in the cart.
+   */
   function updateTotalPrice() {
     let total = 0;
     const subtotals = document.querySelectorAll(".subtotal");
@@ -111,6 +127,9 @@
     }
   }
 
+  /**
+   * Redirects the user to the checkout page.
+   */
   function proceedToCheckout() {
     window.location.href = "checkout.html";
   }

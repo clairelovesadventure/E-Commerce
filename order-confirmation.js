@@ -14,10 +14,17 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the order confirmation page by loading the order summary.
+   */
   function init() {
     loadOrderSummary();
   }
 
+  /**
+   * Loads the order summary from localStorage, displays the purchased items,
+   * clears the cart, and updates the subtotal, shipping fee, and total price.
+   */
   function loadOrderSummary() {
     const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
     localStorage.removeItem("cart");
@@ -50,6 +57,9 @@
     document.getElementById('total-price').innerText = '¥' + totalPrice.toFixed(2);
   }
 
+  /**
+   * Redirects the user to the homepage when the "Continue Shopping" button is clicked.
+   */
   window.goToHomePage = function () {
     window.location.href = "index.html";
   }

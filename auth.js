@@ -9,7 +9,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const user = {
     "username": "cfr",
     "password": "cfr"
@@ -17,15 +17,27 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the login page by adding an event listener to the login form 
+   * and setting the user session with sample user data.
+   */
   function init() {
     document.getElementById("login-form").addEventListener("submit", handleLogin);
     setUserSession();
   }
 
+  /**
+   * Sets the sample user session by storing a predefined user object in sessionStorage.
+   */
   function setUserSession() {
     sessionStorage.setItem("loggedInUser", JSON.stringify(user));
   }
 
+  /**
+   * Handles the login form submission, verifying the entered credentials 
+   * against the stored user in sessionStorage.
+   * @param {Event} event - The form submission event.
+   */
   function handleLogin(event) {
     event.preventDefault();
     const username = document.getElementById("login-username").value;

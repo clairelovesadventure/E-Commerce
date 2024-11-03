@@ -15,10 +15,18 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the order detail page by loading the order details based on the order ID in the URL.
+   */
   function init() {
     loadOrderDetails();
   }
 
+  /**
+   * Loads the order details from sessionStorage using the order ID from the URL,
+   * displays billing information and ordered items, and calculates the subtotal,
+   * shipping fee, and total price.
+   */
   function loadOrderDetails() {
     const orderId = window.getIdFromUrl("order_id");
     const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
@@ -69,6 +77,9 @@
     document.getElementById("total-price").textContent = totalPrice.toFixed(2);
   }
 
+  /**
+   * Redirects the user to the orders page when the "Back to Orders" button is clicked.
+   */
   window.goBackToOrders = function () {
     window.location.href = "orders.html";
   }

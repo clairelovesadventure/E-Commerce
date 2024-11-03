@@ -13,6 +13,10 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the homepage by setting up event listeners for the "Shop Now" button
+   * and calling global functions to display products and handle product interactions.
+   */
   function init() {
     const shopNowButton = document.getElementById("shopNowButton");
     shopNowButton.addEventListener("click", shopNow);
@@ -21,6 +25,9 @@
     window.handleProductItemClick();
   }
 
+  /**
+   * Redirects the user to the products page when the "Shop Now" button is clicked.
+   */
   function shopNow() {
     window.location.href = 'products.html';
   }

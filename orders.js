@@ -15,11 +15,19 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the "My Orders" page by verifying login status
+   * and loading the user's orders.
+   */
   function init() {
     checkLoginStatus();
     loadUserOrders();
   }
 
+  /**
+   * Checks if the user is logged in by verifying sessionStorage.
+   * If not logged in, redirects the user to the login page.
+   */
   function checkLoginStatus() {
     const loggedInUser = sessionStorage.getItem("loggedInUser");
     if (!loggedInUser) {
@@ -28,6 +36,11 @@
     }
   }
 
+  /**
+   * Loads the user's orders from sessionStorage, dynamically populating
+   * the orders table with order details including product names, prices,
+   * quantities, and subtotals. Displays a message if no orders are found.
+   */
   function loadUserOrders() {
     const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
     const ordersTable = document.getElementById("orders-table");
@@ -66,6 +79,10 @@
     }
   }
 
+  /**
+   * Redirects the user to the detailed order view page for the selected order.
+   * @param {string} orderId - The ID of the order to view.
+   */
   window.viewOrderDetails = function (orderId) {
     window.location.href = `order-detail.html?order_id=${orderId}`;
   }

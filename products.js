@@ -14,6 +14,10 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the product listing page by displaying products
+   * and setting up event listeners for cart and product item interactions.
+   */
   function init() {
     window.displayProducts(window.products, 0, window.products.length);
     window.handleAddToCartClick();

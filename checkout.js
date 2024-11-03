@@ -16,11 +16,20 @@
 (function () {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the checkout page by calculating the order summary
+   * and setting up the order submission event listener.
+   */
   function init() {
     calculateOrderSummary();
     document.getElementById("checkout-form").addEventListener("submit", submitOrder);
   }
 
+  /**
+   * Calculates and displays the order summary by iterating through cart items,
+   * calculating subtotals, and adding shipping fees. Updates the subtotal,
+   * shipping fee, and total price on the page.
+   */
   function calculateOrderSummary() {
     const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
     let subtotal = 0;
@@ -54,10 +63,15 @@
     document.getElementById('total-price').innerText = '¥' + totalPrice.toFixed(2);
   }
 
+  /**
+   * Submits the order by gathering form and cart data into an order object.
+   * Redirects to login if the user is not logged in, otherwise stores the order
+   * in sessionStorage and navigates to the order confirmation page.
+   * @param {Event} event - The form submission event.
+   */
   function submitOrder(event) {
     event.preventDefault();
 
-    // login before checkout
     const loggedInUser = sessionStorage.getItem("loggedInUser");
     if (!loggedInUser) {
       alert("Please Login First");
