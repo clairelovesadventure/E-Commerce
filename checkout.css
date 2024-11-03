@@ -1,50 +1,62 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This CSS file styles a checkout form for an e-commerce platform. The form is centered with a 
+ * maximum width of 600px, featuring spaced sections and styled headings. Labels are bold for
+ * clarity, and input fields are full-width with consistent padding for a clean look. Radio buttons
+ * are spaced appropriately, and the order summary has emphasized pricing details. The submit
+ * button is styled for prominence, covering the form's full width with increased padding and font
+ * size for a modern, user-friendly appearance.
+ */
+
 #checkout-form {
-    max-width: 600px;
-    margin: 40px auto;
+  max-width: 600px;
+  margin: 40px auto;
 }
 
 #checkout-form section {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
 
 #checkout-form h3 {
-    margin-bottom: 20px;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
 }
 
 #checkout-form label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
 #checkout-form input[type="text"],
 #checkout-form input[type="email"],
 #checkout-form input[type="tel"] {
-    width: 100%;
-    padding: 8px;
-    margin-bottom: 15px;
-    box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
 }
 
 #checkout-form input[type="radio"] {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 
 .order-summary p {
-    font-size: 18px;
-    margin-bottom: 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
 .order-summary #total-price {
-    font-weight: bold;
-    color: #e74c3c;
+  font-weight: bold;
+  color: #e74c3c;
 }
 
 #checkout-form button[type="submit"] {
-    padding: 12px 24px;
-    font-size: 16px;
-    cursor: pointer;
-    width: 100%;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
 }

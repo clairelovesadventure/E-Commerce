@@ -1,51 +1,63 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This CSS file styles an order summary page for an e-commerce platform. The main content is
+ * centered with a maximum width of 800px and has padding for readability. The order items table
+ * is styled with borders, padding, and a light background color for headers, providing a clean
+ * and organized layout. Totals are emphasized with increased font size. The button is styled with
+ * a green background and rounded corners, with a darker hover effect for interactivity.
+ */
+
 body {
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 main {
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 20px;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
 }
 
 #order-summary {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 #order-items-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
 }
 
-#order-items-table th, #order-items-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
+#order-items-table th,
+#order-items-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
 }
 
 #order-items-table th {
-    background-color: #f4f4f4;
+  background-color: #f4f4f4;
 }
 
 .order-total {
-    font-size: 1.1em;
+  font-size: 1.1em;
 }
 
 .order-total p {
-    margin: 5px 0;
+  margin: 5px 0;
 }
 
 button {
-    padding: 10px 15px;
-    font-size: 1em;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
+  padding: 10px 15px;
+  font-size: 1em;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
 }
 
 button:hover {
-    background-color: #218838;
+  background-color: #218838;
 }

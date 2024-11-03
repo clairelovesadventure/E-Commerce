@@ -1,33 +1,45 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This CSS file styles the orders page for an e-commerce platform. The main container is centered
+ * with a width of 80%, and the orders table is styled to be fully responsive with borders,
+ * padding, and centered text for readability. Table headers have a light background and bold
+ * font for emphasis. A message displays in the center if there are no orders, styled with a
+ * muted color and increased font size. Headings are also centered with a dark color for
+ * consistency.
+ */
 #orders-container {
-    width: 80%;
-    margin: auto;
-    padding-top: 20px;
+  width: 80%;
+  margin: auto;
+  padding-top: 20px;
 }
 
 #orders-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
 }
 
-#orders-table th, #orders-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: center;
+#orders-table th,
+#orders-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
 }
 
 #orders-table th {
-    background-color: #f4f4f4;
-    font-weight: bold;
+  background-color: #f4f4f4;
+  font-weight: bold;
 }
 
 #no-orders-message {
-    text-align: center;
-    font-size: 1.2em;
-    color: #888;
+  text-align: center;
+  font-size: 1.2em;
+  color: #888;
 }
 
 h2 {
-    text-align: center;
-    color: #333;
+  text-align: center;
+  color: #333;
 }

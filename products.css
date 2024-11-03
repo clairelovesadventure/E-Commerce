@@ -1,41 +1,53 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This CSS file styles a grid of products for an e-commerce platform. The product grid is
+ * displayed as a flexible, wrapped container, centering items with padding for spacing. Each
+ * product item is styled with a border, padding, and center-aligned content. The product image
+ * is full-width within the item container, and the title, description, and price are visually
+ * distinct with appropriate font sizes and colors. A button is included for actions like adding
+ * the item to the cart, with padding for usability and visual appeal.
+ */
+
 .product-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
 }
 
 .product-item {
-    width: 200px;
-    margin: 15px;
-    text-align: center;
-    border: 1px solid #eee;
-    padding: 20px;
+  width: 200px;
+  margin: 15px;
+  text-align: center;
+  border: 1px solid #eee;
+  padding: 20px;
 }
 
 .product-item img {
-    width: 100%;
-    height: auto;
+  width: 100%;
+  height: auto;
 }
 
 .product-item h3 {
-    font-size: 18px;
-    margin: 10px 0;
+  font-size: 18px;
+  margin: 10px 0;
 }
 
 .product-item .description {
-    font-size: 14px;
-    color: #777;
-    margin-bottom: 10px;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 10px;
 }
 
 .product-item .price {
-    color: #e74c3c;
-    font-size: 16px;
-    margin-bottom: 10px;
+  color: #e74c3c;
+  font-size: 16px;
+  margin-bottom: 10px;
 }
 
 .product-item button {
-    padding: 8px 16px;
-    cursor: pointer;
+  padding: 8px 16px;
+  cursor: pointer;
 }

@@ -1,44 +1,59 @@
+<!--
+  Name: Fengrui Cheng
+  Date: Nov 3, 2024
+  Section: CSE 154 AA
+  This HTML file creates an order confirmation page for an e-commerce platform. It thanks the user
+  for their order and displays an order summary, including a table listing the purchased products,
+  their prices, quantities, and subtotals. A summary section shows the subtotal, shipping fee, and
+  total amount. The page includes a "Continue Shopping" button that allows users to return to the
+  homepage.
+-->
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Order Confirmation - E-commerce Platform</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="order-confirmation.css">
-    <script src="public.js" defer></script>
-    <script src="order-confirmation.js" defer></script>
+  <meta charset="UTF-8">
+  <title>Order Confirmation - E-commerce Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="order-confirmation.css">
+  <script src="public.js" defer></script>
+  <script src="order-confirmation.js" defer></script>
 </head>
+
 <body>
-    <div id="header-placeholder"></div>
+  <div id="header-placeholder"></div>
 
-    <main>
-        <section class="confirmation">
-            <h2>Thank You for Your Order!</h2>
-            <p>Your order has been placed successfully. We have sent a confirmation email to your registered email address.</p>
+  <main>
+    <section class="confirmation">
+      <h2>Thank You for Your Order!</h2>
+      <p>Your order has been placed successfully. We have sent a confirmation email to your registered email address.
+      </p>
 
-            <h3>Order Summary</h3>
-            <table class="order-summary">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                    </tr>
-                </thead>
-                <tbody id="order-items"></tbody>
-            </table>
+      <h3>Order Summary</h3>
+      <table class="order-summary">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="order-items"></tbody>
+      </table>
 
-            <div class="summary-totals">
-                <p>Subtotal: <span id="subtotal">¥0.00</span></p>
-                <p>Shipping Fee: <span id="shipping-fee">¥0.00</span></p>
-                <p>Total: <span id="total-price">¥0.00</span></p>
-            </div>
+      <div class="summary-totals">
+        <p>Subtotal: <span id="subtotal">¥0.00</span></p>
+        <p>Shipping Fee: <span id="shipping-fee">¥0.00</span></p>
+        <p>Total: <span id="total-price">¥0.00</span></p>
+      </div>
 
-            <button onclick="goToHomePage()">Continue Shopping</button>
-        </section>
-    </main>
+      <button onclick="goToHomePage()">Continue Shopping</button>
+    </section>
+  </main>
 
-    <div id="footer-placeholder"></div>
+  <div id="footer-placeholder"></div>
 </body>
+
 </html>

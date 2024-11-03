@@ -1,43 +1,55 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This JavaScript file manages the "My Orders" page for an e-commerce platform. It initializes by
+ * checking if the user is logged in, redirecting to the login page if not. The `loadUserOrders`
+ * function retrieves orders from sessionStorage, dynamically populating a table with the order
+ * details, including product names, prices, quantities, and subtotals. If no orders are found,
+ * a message is displayed instead of the table. The `viewOrderDetails` function redirects users
+ * to a detailed order view page for the selected order, using the order ID as a URL parameter.
+ */
+
 "use strict";
 
-(function() {
-    window.addEventListener("load", init);
+(function () {
+  window.addEventListener("load", init);
 
-    function init() {
-        checkLoginStatus();
-        loadUserOrders();
+  function init() {
+    checkLoginStatus();
+    loadUserOrders();
+  }
+
+  function checkLoginStatus() {
+    const loggedInUser = sessionStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please log in to view your orders.");
+      window.location.href = "auth.html";
     }
+  }
 
-    function checkLoginStatus() {
-        const loggedInUser = sessionStorage.getItem("loggedInUser");
-        if (!loggedInUser) {
-            alert("Please log in to view your orders.");
-            window.location.href = "auth.html";
-        }
-    }
+  function loadUserOrders() {
+    const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
+    const ordersTable = document.getElementById("orders-table");
+    const ordersBody = document.getElementById("orders-body");
+    const noOrdersMessage = document.getElementById("no-orders-message");
+    ordersBody.innerHTML = "";
 
-    function loadUserOrders() {
-        const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
-        const ordersTable = document.getElementById("orders-table");
-        const ordersBody = document.getElementById("orders-body");
-        const noOrdersMessage = document.getElementById("no-orders-message");
-        ordersBody.innerHTML = "";
+    const orderList = Object.values(allOrders);
 
-        const orderList = Object.values(allOrders);
+    if (orderList.length === 0) {
+      noOrdersMessage.style.display = "block";
+      ordersTable.style.display = "none";
+    } else {
+      noOrdersMessage.style.display = "none";
+      ordersTable.style.display = "table";
 
-        if (orderList.length === 0) {
-            noOrdersMessage.style.display = "block";
-            ordersTable.style.display = "none";
-        } else {
-            noOrdersMessage.style.display = "none";
-            ordersTable.style.display = "table";
-            
-            orderList.forEach(order => {
-                let isFirstRow = true;
-                order.items.forEach(item => {
-                    const row = document.createElement("tr");
-                    
-                    row.innerHTML = `
+      orderList.forEach(order => {
+        let isFirstRow = true;
+        order.items.forEach(item => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
                         <td>${isFirstRow ? order.orderId : ""}</td>
                         <td>${isFirstRow ? new Date(order.date).toLocaleDateString() : ""}</td>
                         <td>${item.productName || "N/A"}</td>
@@ -47,14 +59,14 @@
                         <td>${isFirstRow ? `<button onclick="viewOrderDetails('${order.orderId}')">View Details</button>` : ""}</td>
                     `;
 
-                    ordersBody.appendChild(row);
-                    isFirstRow = false;
-                });
-            });
-        }
+          ordersBody.appendChild(row);
+          isFirstRow = false;
+        });
+      });
     }
+  }
 
-    window.viewOrderDetails = function(orderId) {
-        window.location.href = `order-detail.html?order_id=${orderId}`;
-    }
+  window.viewOrderDetails = function (orderId) {
+    window.location.href = `order-detail.html?order_id=${orderId}`;
+  }
 })();

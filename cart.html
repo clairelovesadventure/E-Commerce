@@ -1,39 +1,54 @@
+<!--
+  Name: Fengrui Cheng
+  Date: Nov 3, 2024
+  Section: CSE 154 AA
+  This HTML structure creates a shopping cart page for an e-commerce platform. The page includes a
+  dynamically populated table that lists products in the user's cart, displaying the product name,
+  price, quantity, subtotal, and action options. It also features a cart summary that shows the
+  total price and a button to proceed to checkout. External CSS and JavaScript files are linked
+  for styling and interactive functionality.
+-->
+
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Cart - E-commerce Platform</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="cart.css">
-    <script src="public.js" defer></script>   
-    <script src="cart.js" defer></script>
+  <meta charset="UTF-8">
+  <title>Cart - E-commerce Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cart.css">
+  <script src="public.js" defer></script>
+  <script src="cart.js" defer></script>
 </head>
+
 <body>
-    <div id="header-placeholder"></div>
+  <div id="header-placeholder"></div>
 
-    <main>
-        <h2>My Cart</h2>
-        <table class="cart-table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Subtotal</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="cart-items">
-                <!-- Cart items will be dynamically populated here -->
-            </tbody>
-        </table>
+  <main>
+    <h2>My Cart</h2>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- Cart items will be dynamically populated here -->
+      </tbody>
+    </table>
 
-        <div class="cart-summary">
-            <p>Total: <span id="total-price">¥0.00</span></p>
-            <button>Proceed to Checkout</button>
-        </div>
-    </main>
+    <div class="cart-summary">
+      <p>Total: <span id="total-price">¥0.00</span></p>
+      <button>Proceed to Checkout</button>
+    </div>
+  </main>
 
-    <div id="footer-placeholder"></div>
+  <div id="footer-placeholder"></div>
 </body>
+
 </html>

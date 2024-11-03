@@ -1,40 +1,55 @@
+<!--
+  Name: Fengrui Cheng
+  Date: Nov 3, 2024
+  Section: CSE 154 AA
+  This HTML file provides a "My Orders" page for an e-commerce platform. It includes a table to
+  display the user's past orders, detailing each order's ID, date, products, prices, quantities,
+  and subtotals. A message is shown if no orders exist, while the table is dynamically populated
+  with order data. The "Action" column allows for future interaction options, such as viewing more
+  details. Styling and JavaScript files are linked for layout and functionality, and placeholders
+  are used for the header and footer.
+-->
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>My Orders - E-commerce Platform</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="orders.css">
-    <script src="public.js" defer></script>
-    <script src="orders.js" defer></script>
+  <meta charset="UTF-8">
+  <title>My Orders - E-commerce Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="orders.css">
+  <script src="public.js" defer></script>
+  <script src="orders.js" defer></script>
 </head>
+
 <body>
-    <div id="header-placeholder"></div>
+  <div id="header-placeholder"></div>
 
-    <main>
-        <h2>My Orders</h2>
-        <div id="orders-container">
-            <p id="no-orders-message" style="display: none;">You have no orders yet.</p>
-            
-            <table id="orders-table" style="display: none;">
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Order Date</th>
-                        <th>Product</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="orders-body">
-                    <!-- JS 动态填充 -->
-                </tbody>
-            </table>
-        </div>
-    </main>
+  <main>
+    <h2>My Orders</h2>
+    <div id="orders-container">
+      <p id="no-orders-message" style="display: none;">You have no orders yet.</p>
 
-    <div id="footer-placeholder"></div>
+      <table id="orders-table" style="display: none;">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Order Date</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body">
+          <!-- JS 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
 </body>
+
 </html>

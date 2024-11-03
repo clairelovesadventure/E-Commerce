@@ -1,49 +1,61 @@
+/**
+ * Name: Fengrui Cheng
+ * Date: Nov 3, 2024
+ * Section: CSE 154 AA
+ * This CSS file styles an order confirmation page for an e-commerce platform. It applies a clean,
+ * centered layout with a maximum width of 600px. Headings in the confirmation section are styled
+ * with a green color to indicate success, while paragraphs have increased font size for
+ * readability. The order summary table has borders and padding for clear separation of items.
+ * A styled button is included for further action, with a hover effect for enhanced interactivity.
+ */
+
 body {
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 .confirmation {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
-    text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
 }
 
 .confirmation h2 {
-    color: #4CAF50;
-    margin-bottom: 20px;
+  color: #4CAF50;
+  margin-bottom: 20px;
 }
 
 .confirmation p {
-    font-size: 1.1em;
-    margin-bottom: 15px;
+  font-size: 1.1em;
+  margin-bottom: 15px;
 }
 
 .order-summary {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
 }
 
-.order-summary th, .order-summary td {
-    border: 1px solid #ddd;
-    padding: 8px;
+.order-summary th,
+.order-summary td {
+  border: 1px solid #ddd;
+  padding: 8px;
 }
 
 .summary-totals p {
-    font-size: 1.2em;
-    margin: 10px 0;
+  font-size: 1.2em;
+  margin: 10px 0;
 }
 
 button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    cursor: pointer;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
 
 button:hover {
-    background-color: #45a049;
+  background-color: #45a049;
 }
