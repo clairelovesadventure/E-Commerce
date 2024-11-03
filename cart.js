@@ -5,21 +5,31 @@
 
     function init() {
         loadCartItems();
-        updateCartCount();
+        const cartItemsContainer = document.getElementById("cart-items");
+        cartItemsContainer.addEventListener("click", function(event) {
+            if (event.target.tagName === "BUTTON" && event.target.textContent === "Remove") {
+                removeItem(event.target);
+            }
+        });
+        cartItemsContainer.addEventListener("change", function(event) {
+            if (event.target.tagName === "INPUT" && event.target.type === "number") {
+                updateSubtotal(event.target);
+            }
+        });
+        const checkoutButton = document.querySelector(".cart-summary button");
+        checkoutButton.addEventListener("click", proceedToCheckout);
+        window.updateCartCount();
         updateTotalPrice();
     }
 
     function loadCartItems() {
         const cart = JSON.parse(localStorage.getItem("cart")) || [];
         const cartItemsContainer = document.getElementById("cart-items");
-
         if (!cartItemsContainer) {
             console.error("Cart items container not found");
             return;
         }
-
         cartItemsContainer.innerHTML = "";
-
         cart.forEach(item => {
             const row = document.createElement("tr");
             row.setAttribute("data-product-id", item.productId);
@@ -31,11 +41,11 @@
                 </td>
                 <td class="price">¥${parseFloat(item.productPrice).toFixed(2)}</td>
                 <td>
-                    <input type="number" value="${item.quantity}" min="1" onchange="updateSubtotal(this)">
+                    <input type="number" value="${item.quantity}" min="1">
                 </td>
                 <td class="subtotal">¥${(item.quantity * item.productPrice).toFixed(2)}</td>
                 <td>
-                    <button onclick="removeItem(this)">Remove</button>
+                    <button>Remove</button>
                 </td>
             `;
             cartItemsContainer.appendChild(row);
@@ -60,6 +70,7 @@
             cart[productIndex].quantity = parseInt(quantity);
             localStorage.setItem("cart", JSON.stringify(cart));
         }
+        window.updateCartCount();
     }
 
     function removeItem(button) {
@@ -71,7 +82,7 @@
         localStorage.setItem("cart", JSON.stringify(cart));
         
         row.remove();
-        updateCartCount();
+        window.updateCartCount();
         updateTotalPrice();
     }
 
@@ -92,8 +103,4 @@
     function proceedToCheckout() {
         window.location.href = "checkout.html";
     }
-
-    window.removeItem = removeItem;
-    window.updateSubtotal = updateSubtotal;
-    window.proceedToCheckout = proceedToCheckout;
 })();

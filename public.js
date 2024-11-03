@@ -43,6 +43,8 @@
         const headerPlaceholder = document.getElementById("header-placeholder");
     
         if (headerPlaceholder) {
+            const username = sessionStorage.getItem("loggedInUser");
+    
             const headerHTML = `
                 <header>
                     <h1>Welcome to Our E-commerce Platform</h1>
@@ -51,18 +53,25 @@
                             <li><a href="index.html">Home</a></li>
                             <li><a href="products.html">Products</a></li>
                             <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
-                            <li><a href="checkout.html">Checkout</a></li>
+                            <li><a href="orders.html">Orders</a></li>
+                            <li class="user-section">
+                                ${username ? `<span>Welcome, ${username}</span> <a href="#" id="logout">Logout</a>` 
+                                           : `<a href="auth.html">Login</a> | <a href="auth.html">Register</a>`}
+                            </li>
                         </ul>
                     </nav>
                 </header>
             `;
     
             headerPlaceholder.innerHTML = headerHTML;
-    
             updateCartCount();
+    
+            if (username) {
+                document.getElementById("logout").addEventListener("click", window.handleLogout);
+            }
         }
     }
-
+    
     function loadFooter() {
         const footerPlaceholder = document.getElementById("footer-placeholder");
     
@@ -107,6 +116,12 @@
             });
             thumbnailContainer.appendChild(thumbnail);
         });
+    
+        const addToCartButton = document.querySelector(".addToCartButton");
+        addToCartButton.addEventListener("click", function() {
+            const quantity = parseInt(document.getElementById("quantity").value, 10) || 1;
+            addToCart(product.id, product.name, product.price, quantity);
+        });
     };
 
     window.displayProducts = function(products, startIndex, endIndex) {
@@ -146,6 +161,27 @@
         });
     }
 
+    window.handleAddToCartClick = function() {
+        const addToCartButtons = document.querySelectorAll(".addToCartButton");
+        addToCartButtons.forEach(button => {
+            button.addEventListener("click", function(event) {
+                const productItem = event.target.closest(".product-item");
+                if (productItem) {
+                    const productId = productItem.getAttribute("data-product-id");
+                    const productName = productItem.querySelector("h3").textContent;
+                    const productPriceText = productItem.querySelector(".price").textContent;
+                    const productPrice = parseFloat(productPriceText.replace(/[^\d.]/g, ''));
+                    if (productId && productName && !isNaN(productPrice)) {
+                        addToCart(productId, productName, productPrice);
+                    } else {
+                        console.error("Failed to retrieve product details.");
+                    }
+                }
+                event.stopPropagation();
+            });
+        });
+    }
+
     window.addToCart = function(productId, productName, productPrice, quantity = 1) {
         let cart = [];
         try {
@@ -169,40 +205,22 @@
 
     window.updateCartCount = function() {
         let cart = [];
-    
         try {
             cart = JSON.parse(localStorage.getItem("cart")) || [];
         } catch (error) {
             console.error("Error parsing cart data from localStorage", error);
             cart = [];
         }
-    
         const cartItemCount = cart.reduce((total, item) => total + parseInt(item.quantity), 0);
-    
         const cartCountElement = document.getElementById("cartCount");
         if (cartCountElement) {
             cartCountElement.textContent = cartItemCount;
         }
     }
 
-    window.handleAddToCartClick = function() {
-        const addToCartButtons = document.querySelectorAll(".addToCartButton");
-        addToCartButtons.forEach(button => {
-            button.addEventListener("click", function(event) {
-                const productItem = event.target.closest(".product-item");
-                if (productItem) {
-                    const productId = productItem.getAttribute("data-product-id");
-                    const productName = productItem.querySelector("h3").textContent;
-                    const productPriceText = productItem.querySelector(".price").textContent;
-                    const productPrice = parseFloat(productPriceText.replace(/[^\d.]/g, ''));
-                    if (productId && productName && !isNaN(productPrice)) {
-                        addToCart(productId, productName, productPrice);
-                    } else {
-                        console.error("Failed to retrieve product details.");
-                    }
-                }
-                event.stopPropagation();
-            });
-        });
+    window.handleLogout = function(event) {
+        event.preventDefault();
+        sessionStorage.removeItem("loggedInUser");
+        window.location.reload();
     }
 })();

@@ -15,16 +15,16 @@
         <!-- 产品详情容器，将通过 JS 动态填充内容 -->
         <div class="product-detail" data-product-id="">
             <div class="product-images">
-                <img id="main-image" src="" alt="Product Image">
-                <div class="thumbnail-images"></div>
+                <img id="main-image" src="" alt="Product Image"> <!-- 主图 -->
+                <div class="thumbnail-images"></div> <!-- 缩略图容器 -->
             </div>
             <div class="product-info">
-                <h2 id="product-name"></h2>
-                <p id="product-price" class="price"></p>
-                <p id="product-description" class="description"></p>
+                <h2 id="product-name"></h2> <!-- 产品名称 -->
+                <p id="product-price" class="price"></p> <!-- 产品价格 -->
+                <p id="product-description" class="description"></p> <!-- 产品描述 -->
                 <label for="quantity">Quantity:</label>
                 <input type="number" id="quantity" name="quantity" value="1" min="1">
-                <button id="addToCartButton">Add to Cart</button>
+                <button class="addToCartButton">Add to Cart</button> <!-- 添加到购物车按钮 -->
             </div>
         </div>
     </main>

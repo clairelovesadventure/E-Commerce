@@ -52,6 +52,19 @@
 
             <section class="order-summary">
                 <h3>Order Summary</h3>
+                <table class="order-items">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-items">
+                        <!-- Order items will be dynamically added here -->
+                    </tbody>
+                </table>
                 <p>Subtotal: <span id="subtotal">¥0.00</span></p>
                 <p>Shipping Fee: <span id="shipping-fee">¥0.00</span></p>
                 <p>Total: <span id="total-price">¥0.00</span></p>
