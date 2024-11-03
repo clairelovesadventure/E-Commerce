@@ -1,18 +1,11 @@
 "use strict";
 
 (function() {
-
     window.addEventListener("load", init);
 
     function init() {
-        const addToCartButtons = document.querySelectorAll(".addToCartButton");
-        addToCartButtons.forEach(button => {
-            button.addEventListener("click", addToCart);
-        });
+        window.displayProducts(window.products, 0, window.products.length);
+        window.handleAddToCartClick();
+        window.handleProductItemClick();
     }
-
-    function addToCart() {
-        alert('Product has been added to the cart!');
-    }
-
 })();

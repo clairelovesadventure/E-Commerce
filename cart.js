@@ -9,18 +9,16 @@
         updateTotalPrice();
     }
 
-    // 从 localStorage 加载购物车项并填充到页面中
     function loadCartItems() {
         const cart = JSON.parse(localStorage.getItem("cart")) || [];
         const cartItemsContainer = document.getElementById("cart-items");
 
-        // 如果 cartItemsContainer 不存在，停止执行
         if (!cartItemsContainer) {
             console.error("Cart items container not found");
             return;
         }
 
-        cartItemsContainer.innerHTML = "";  // 清空内容
+        cartItemsContainer.innerHTML = "";
 
         cart.forEach(item => {
             const row = document.createElement("tr");
@@ -94,4 +92,8 @@
     function proceedToCheckout() {
         window.location.href = "checkout.html";
     }
+
+    window.removeItem = removeItem;
+    window.updateSubtotal = updateSubtotal;
+    window.proceedToCheckout = proceedToCheckout;
 })();
