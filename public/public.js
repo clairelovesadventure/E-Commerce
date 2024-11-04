@@ -20,28 +20,28 @@
       name: "Product Name 1",
       price: 99.00,
       description: "This is a detailed description of Product 1, including its features and specifications.",
-      images: ["../img/img1.png", "../img/img1.png", "../img/img1.png"]
+      images: ["img/img1.png", "img/img1.png", "img/img1.png"]
     },
     {
       id: "2",
       name: "Product Name 2",
       price: 199.00,
       description: "This is a detailed description of Product 2, providing insights into the product's key aspects.",
-      images: ["../img/img1.png", "../img/img1.png", "../img/img1.png"]
+      images: ["img/img1.png", "img/img1.png", "img/img1.png"]
     },
     {
       id: "3",
       name: "Product Name 3",
       price: 299.00,
       description: "This is a detailed description of Product 3, explaining the unique qualities of the product.",
-      images: ["../img/img1.png", "../img/img1.png", "../img/img1.png"]
+      images: ["img/img1.png", "img/img1.png", "img/img1.png"]
     },
     {
       id: "4",
       name: "Product Name 4",
       price: 399.00,
       description: "This is a detailed description of Product 4, highlighting the product's main features and uses.",
-      images: ["../img/img1.png", "../img/img1.png", "../img/img1.png"]
+      images: ["img/img1.png", "img/img1.png", "img/img1.png"]
     }
   ];
 
