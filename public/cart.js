@@ -54,7 +54,7 @@
 
       row.innerHTML = `
                 <td>
-                    <img src="img/img1.png" alt="${item.productName}">
+                    <img src="../img/img1.png" alt="${item.productName}">
                     <span>${item.productName}</span>
                 </td>
                 <td class="price">¥${parseFloat(item.productPrice).toFixed(2)}</td>
