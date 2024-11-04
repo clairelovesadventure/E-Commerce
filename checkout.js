@@ -13,7 +13,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   window.addEventListener("load", init);
 
   /**
@@ -54,8 +54,9 @@
         cartItemsContainer.appendChild(row);
       }
     });
-
-    const shippingFee = subtotal > 200 ? 0 : 20;
+    const threshold = 200;
+    const fee = 20;
+    const shippingFee = subtotal > threshold ? 0 : fee;
     const totalPrice = subtotal + shippingFee;
 
     document.getElementById('subtotal').innerText = '¥' + subtotal.toFixed(2);
@@ -74,7 +75,6 @@
 
     const loggedInUser = sessionStorage.getItem("loggedInUser");
     if (!loggedInUser) {
-      alert("Please Login First");
       window.location.href = "auth.html";
       return;
     }

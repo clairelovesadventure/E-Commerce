@@ -11,7 +11,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   window.addEventListener("load", init);
 
   /**
@@ -48,8 +48,9 @@
             `;
       orderItemsContainer.appendChild(row);
     });
-
-    const shippingFee = subtotal > 200 ? 0 : 20;
+    const threshold = 200;
+    const fee = 20;
+    const shippingFee = subtotal > threshold ? 0 : fee;
     const totalPrice = subtotal + shippingFee;
 
     document.getElementById('subtotal').innerText = '¥' + subtotal.toFixed(2);
@@ -60,7 +61,7 @@
   /**
    * Redirects the user to the homepage when the "Continue Shopping" button is clicked.
    */
-  window.goToHomePage = function () {
+  window.goToHomePage = function() {
     window.location.href = "index.html";
   }
 })();

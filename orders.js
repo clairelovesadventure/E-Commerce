@@ -12,7 +12,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   window.addEventListener("load", init);
 
   /**
@@ -31,7 +31,6 @@
   function checkLoginStatus() {
     const loggedInUser = sessionStorage.getItem("loggedInUser");
     if (!loggedInUser) {
-      alert("Please log in to view your orders.");
       window.location.href = "auth.html";
     }
   }

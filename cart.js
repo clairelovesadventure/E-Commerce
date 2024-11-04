@@ -11,7 +11,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   window.addEventListener("load", init);
 
   /**
@@ -21,12 +21,12 @@
   function init() {
     loadCartItems();
     const cartItemsContainer = document.getElementById("cart-items");
-    cartItemsContainer.addEventListener("click", function (event) {
+    cartItemsContainer.addEventListener("click", function(event) {
       if (event.target.tagName === "BUTTON" && event.target.textContent === "Remove") {
         removeItem(event.target);
       }
     });
-    cartItemsContainer.addEventListener("change", function (event) {
+    cartItemsContainer.addEventListener("change", function(event) {
       if (event.target.tagName === "INPUT" && event.target.type === "number") {
         updateSubtotal(event.target);
       }
