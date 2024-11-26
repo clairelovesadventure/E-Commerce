@@ -1,6 +1,3 @@
--- SQLite does not support CREATE SCHEMA, so it's removed.
--- No need for USE command in SQLite.
-
 CREATE TABLE users (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT, -- AUTO_INCREMENT -> AUTOINCREMENT
     username TEXT NOT NULL UNIQUE,            -- VARCHAR -> TEXT
