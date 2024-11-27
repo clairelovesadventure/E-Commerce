@@ -14,8 +14,18 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-commerce Platform Home</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="styles.css">
+  
+  <!-- Scripts -->
   <script src="public.js" defer></script>
   <script src="index.js" defer></script>
 </head>
@@ -24,14 +34,21 @@
   <div id="header-placeholder"></div>
 
   <main>
-    <section class="banner">
-      <h2>Latest Promotions</h2>
-      <button id="shopNowButton">Shop Now</button>
+    <section class="hero-banner">
+      <div class="banner-content">
+        <h1 class="banner-title">Latest Promotions</h1>
+        <p class="banner-text">Discover amazing deals on our products</p>
+        <button id="shopNowButton" class="btn btn-primary">Shop Now</button>
+      </div>
     </section>
 
-    <section class="products">
-      <h2>Popular Products</h2>
-      <div class="product-list"></div>
+    <section class="featured-products">
+      <div class="section-header">
+        <h2>Popular Products</h2>
+        <p>Discover our most loved items</p>
+      </div>
+      
+      <div class="product-grid"></div>
     </section>
   </main>
 
