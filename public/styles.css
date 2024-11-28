@@ -304,12 +304,13 @@ main {
 /* Product Grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
-  padding: 20px 0;
+  grid-template-columns: repeat(2, 1fr); /* 每行两个商品 */
+  gap: 30px;
+  padding: 20px;
+  max-width: 900px; /* 减小最大宽度 */
+  margin: 0 auto;
 }
 
-/* Product Cards */
 .product-card {
   background: white;
   border-radius: 12px;
@@ -321,22 +322,26 @@ main {
   position: relative;
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
 .product-image {
   position: relative;
-  aspect-ratio: 1;
+  width: 100%;
+  padding-top: 60%; /* 降低图片高度，使用更扁平的比例 */
   overflow: hidden;
 }
 
 .product-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .product-card:hover .product-image img {
@@ -524,6 +529,7 @@ footer {
 /* Responsive Design */
 @media (max-width: 768px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: 1fr;
+    max-width: 450px;
   }
 }

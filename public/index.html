@@ -24,33 +24,53 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="banner.css">
+  <link rel="stylesheet" href="sidebar.css">
   
   <!-- Scripts -->
   <script src="public.js" defer></script>
+  <script src="banner.js" defer></script>
+  <script src="sidebar.js" defer></script>
   <script src="index.js" defer></script>
 </head>
 
 <body>
   <div id="header-placeholder"></div>
 
-  <main>
-    <section class="hero-banner">
-      <div class="banner-content">
-        <h1 class="banner-title">Latest Promotions</h1>
-        <p class="banner-text">Discover amazing deals on our products</p>
-        <button id="shopNowButton" class="btn btn-primary">Shop Now</button>
+  <section class="hero-banner">
+    <div class="banner-content">
+      <h1 class="banner-title">Latest Promotions</h1>
+      <div class="banner-slider">
+        <div class="banner-track">
+          <!-- Slides will be inserted by JavaScript -->
+        </div>
+        <div class="banner-nav">
+          <!-- Dots will be inserted by JavaScript -->
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="featured-products">
-      <div class="section-header">
-        <h2>Popular Products</h2>
-        <p>Discover our most loved items</p>
-      </div>
-      
-      <div class="product-grid"></div>
-    </section>
-  </main>
+  <div class="main-container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Categories</h2>
+      <ul class="category-list">
+        <!-- Categories will be inserted by JavaScript -->
+      </ul>
+    </aside>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+      <section class="featured-products">
+        <div class="section-header">
+          <h2>Popular Products</h2>
+          <p>Discover our most loved items</p>
+        </div>
+        <div class="product-grid"></div>
+      </section>
+    </main>
+  </div>
 
   <div id="footer-placeholder"></div>
 </body>

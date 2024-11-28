@@ -314,7 +314,10 @@
 
     productContainer.innerHTML = "";
 
-    products.slice(startIndex, endIndex).forEach(product => {
+    // 显示所有商品，按评分排序
+    const sortedProducts = products.sort((a, b) => b.rating - a.rating);
+
+    sortedProducts.forEach(product => {
       const productItem = document.createElement("div");
       productItem.classList.add("product-card");
       productItem.setAttribute("data-product-id", product.id);
