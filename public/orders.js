@@ -42,22 +42,24 @@
    * quantities, and subtotals. Displays a message if no orders are found.
    */
   function loadUserOrders() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
     const allOrders = JSON.parse(sessionStorage.getItem("orders")) || {};
     const ordersTable = document.getElementById("orders-table");
     const ordersBody = document.getElementById("orders-body");
     const noOrdersMessage = document.getElementById("no-orders-message");
     ordersBody.innerHTML = "";
 
-    const orderList = Object.values(allOrders);
+    // 过滤当前用户的订单
+    const userOrders = Object.values(allOrders).filter(order => order.userId === loggedInUser.username);
 
-    if (orderList.length === 0) {
+    if (userOrders.length === 0) {
       noOrdersMessage.style.display = "block";
       ordersTable.style.display = "none";
     } else {
       noOrdersMessage.style.display = "none";
       ordersTable.style.display = "table";
 
-      orderList.forEach(order => {
+      userOrders.forEach(order => {
         let isFirstRow = true;
         order.items.forEach(item => {
           const row = document.createElement("tr");

@@ -13,17 +13,16 @@
 
 :root {
   /* colors */
-  --spanish-gray: hsl(0, 0%, 60%);
-  --sonic-silver: hsl(0, 0%, 47%);
-  --eerie-black: hsl(0, 0%, 13%);
-  --salmon-pink: hsl(353, 100%, 78%);
-  --sandy-brown: hsl(29, 90%, 65%);
-  --bittersweet: hsl(0, 100%, 70%);
-  --ocean-green: hsl(152, 51%, 52%);
-  --davys-gray: hsl(0, 0%, 33%);
-  --cultured: hsl(0, 0%, 93%);
-  --white: hsl(0, 100%, 100%);
-  --onyx: hsl(0, 0%, 27%);
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --background-color: #f8f9fa;
+  --text-color: #2c3e50;
+  --border-color: #e0e0e0;
+  --success-color: #2ecc71;
+  --warning-color: #f1c40f;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  --transition-speed: 0.3s;
 
   /* typography */
   --fs-1: 1.563rem;
@@ -58,10 +57,13 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  color: var(--onyx);
-  background: var(--white);
-  line-height: 1.5;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  margin: 0;
+  padding: 0;
+  padding-top: 80px; /* Adjust this value based on your header height */
 }
 
 a { 
@@ -80,9 +82,10 @@ img { max-width: 100%; }
 
 /* Header Styles */
 .site-header {
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
   padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   position: fixed;
   top: 0;
   left: 0;
@@ -95,6 +98,7 @@ img { max-width: 100%; }
   margin: 0 auto;
   padding: 0 1rem;
   display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -110,7 +114,12 @@ img { max-width: 100%; }
 }
 
 .logo-text {
-  color: #4a90e2;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #fff, #f0f0f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
 .nav-section {
@@ -134,53 +143,83 @@ img { max-width: 100%; }
 }
 
 .nav-link {
+  color: white;
   text-decoration: none;
-  color: #666;
   font-weight: 500;
-  transition: color 0.2s;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all var(--transition-speed);
 }
 
 .nav-link:hover {
-  color: #4a90e2;
+  background-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
 }
 
 .cart-link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
+  position: relative;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all var(--transition-speed);
+}
+
+.cart-link:hover {
+  background-color: rgba(255,255,255,0.1);
 }
 
 .cart-icon {
-  font-size: 1.2rem;
-  margin-right: 0.2rem;
+  font-size: 1.4rem;
 }
 
 .cart-count {
-  background-color: #ff4444;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--accent-color);
   color: white;
   border-radius: 50%;
   padding: 0.2rem 0.5rem;
   font-size: 0.8rem;
+  font-weight: bold;
   min-width: 1rem;
   text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .user-section {
   margin-left: 2rem;
   display: flex;
   align-items: center;
+  gap: 1rem;
 }
 
 .user-menu {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .user-greeting {
-  margin: 0;
   font-weight: 500;
+  color: white;
+}
+
+.logout-btn {
+  background-color: transparent;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-speed);
+}
+
+.logout-btn:hover {
+  background-color: rgba(255,255,255,0.1);
+  border-color: white;
 }
 
 .auth-buttons {
@@ -189,39 +228,26 @@ img { max-width: 100%; }
 }
 
 .auth-link {
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
   text-decoration: none;
-  color: #666;
   font-weight: 500;
-  transition: color 0.2s;
-}
-
-.auth-link:hover {
-  color: #4a90e2;
+  transition: all var(--transition-speed);
 }
 
 .auth-link.login {
-  color: #4a90e2;
+  background-color: var(--secondary-color);
+  color: white;
 }
 
-.logout-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: none;
-  color: #666;
-  cursor: pointer;
-  font-size: 1rem;
-  padding: 0.5rem;
-  transition: color 0.2s;
+.auth-link.register {
+  border: 1px solid white;
+  color: white;
 }
 
-.logout-btn:hover {
-  color: #4a90e2;
-}
-
-.logout-icon {
-  font-size: 1.2rem;
+.auth-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 /* Responsive Design */
@@ -251,7 +277,8 @@ main {
   min-height: calc(100vh - 200px);
   padding: 20px;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 2rem auto;
+  padding: 0 1rem;
 }
 
 /* Hero Banner */
