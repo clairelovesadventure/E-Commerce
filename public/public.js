@@ -1,4 +1,5 @@
 /**
+ * Name: Shuxin Tan
  * Name: Fengrui Cheng
  * Date: Nov 3, 2024
  * Section: CSE 154 AA
@@ -195,8 +196,8 @@
     const headerPlaceholder = document.getElementById("header-placeholder");
 
     if (headerPlaceholder) {
-      const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser")) || {};
-      const username = loggedInUser["username"];
+      const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
+      const username = loggedInUser ? loggedInUser.username : null;
       const headerHTML = `
         <header class="site-header">
           <div class="header-container">
@@ -211,13 +212,7 @@
                 <ul class="nav-list">
                   <li><a href="index.html" class="nav-link">Home</a></li>
                   <li><a href="products.html" class="nav-link">Products</a></li>
-                  <li><a href="orders.html" class="nav-link">Orders</a></li>
-                  <li>
-                    <a href="cart.html" class="nav-link cart-link">
-                      <span class="cart-icon">🛒</span>
-                      <span class="cart-count" id="cartCount">0</span>
-                    </a>
-                  </li>
+                  <li><a href="${username ? 'orders.html' : 'auth.html'}" class="nav-link">Orders</a></li>
                 </ul>
               </nav>
 
@@ -225,6 +220,10 @@
                 ${username 
                   ? `
                     <div class="user-menu">
+                      <a href="cart.html" class="nav-link cart-link">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                      </a>
                       <span class="user-greeting">Hi, ${username}!</span>
                       <button class="logout-btn" id="logout">
                         <span class="logout-icon">⟲</span>
@@ -250,6 +249,17 @@
 
       if (username) {
         document.getElementById("logout").addEventListener("click", window.handleLogout);
+      }
+
+      // 添加订单页面的访问限制
+      const ordersLink = headerPlaceholder.querySelector('a[href="orders.html"]');
+      if (ordersLink) {
+        ordersLink.addEventListener('click', function(e) {
+          if (!username) {
+            e.preventDefault();
+            window.location.href = 'auth.html';
+          }
+        });
       }
     }
   }
@@ -468,34 +478,39 @@
    * @param {number} [quantity=1] - The quantity to add.
    */
   window.addToCart = function (productId, productName, productPrice, quantity = 1) {
-    let cart = [];
-    try {
-      cart = JSON.parse(localStorage.getItem("cart")) || [];
-    } catch (error) {
-      console.error("Error parsing cart data from localStorage", error);
-      cart = [];
-    }
+    const cart = JSON.parse(localStorage.getItem("cart")) || {};
     
-    productPrice = parseFloat(productPrice);
-    
-    const existingItem = cart.find(item => item.productId === productId);
-    if (existingItem) {
-      existingItem.quantity += quantity;
+    if (cart[productId]) {
+      cart[productId].quantity += quantity;
     } else {
-      // Find the product details from our products array
-      const product = window.products.find(p => p.id === productId);
-      cart.push({
-        productId,
+      cart[productId] = {
         productName,
         productPrice,
-        quantity,
-        image: product ? product.images[0] : null,
-        brand: product ? product.brand : null
-      });
+        quantity
+      };
     }
-
+    
     localStorage.setItem("cart", JSON.stringify(cart));
     updateCartCount();
+  }
+
+  /**
+   * Redirects to checkout page if user is logged in and cart is not empty
+   */
+  window.placeOrder = function() {
+    const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
+    if (!loggedInUser) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    if (Object.keys(cart).length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    window.location.href = "checkout.html";
   }
 
   /**
@@ -505,8 +520,8 @@
     const cartCountElement = document.getElementById("cartCount");
     if (cartCountElement) {
       try {
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
-        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        const cart = JSON.parse(localStorage.getItem("cart")) || {};
+        const totalItems = Object.values(cart).reduce((total, item) => total + item.quantity, 0);
         cartCountElement.textContent = totalItems;
       } catch (error) {
         console.error("Error updating cart count:", error);

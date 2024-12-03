@@ -1,4 +1,5 @@
 /**
+ * Name: Shuxin Tan
  * Name: Fengrui Cheng
  * Date: Nov 3, 2024
  * Section: CSE 154 AA
@@ -29,7 +30,7 @@
    * If not logged in, redirects the user to the login page.
    */
   function checkLoginStatus() {
-    const loggedInUser = sessionStorage.getItem("loggedInUser");
+    const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
     if (!loggedInUser) {
       window.location.href = "auth.html";
     }

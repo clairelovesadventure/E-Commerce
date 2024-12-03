@@ -1,5 +1,6 @@
 /**
  * Name: Fengrui Cheng
+ * Name: Shuxin Tan
  * Date: Nov 3, 2024
  * Section: CSE 154 AA
  * This script sets up a basic login system by storing a sample user in sessionStorage.
@@ -49,7 +50,10 @@
 
       if (response.ok) {
         // 登录成功，保存用户信息到 sessionStorage
-        sessionStorage.setItem('loggedInUser', JSON.stringify(data.user));
+        sessionStorage.setItem('loggedInUser', JSON.stringify({
+          username: username,
+          ...data
+        }));
         window.location.href = "index.html";
       } else {
         // 登录失败，显示错误信息
