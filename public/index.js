@@ -11,7 +11,7 @@
 "use strict";
 
 (function() {
-  window.addEventListener("load", init);
+  document.addEventListener("load", init);
 
   /**
    * Initializes the homepage by setting up event listeners for the "Shop Now" button
@@ -19,7 +19,9 @@
    */
   function init() {
     const shopNowButton = document.getElementById("shopNowButton");
-    shopNowButton.addEventListener("click", shopNow);
+    if (shopNowButton) {
+      shopNowButton.addEventListener("click", shopNow);
+    }
     window.displayProducts(window.products, 0, window.products.length);
     window.handleAddToCartClick();
     window.handleProductItemClick();

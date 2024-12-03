@@ -7,11 +7,11 @@ INSERT INTO users (username, password, email) VALUES
 ('alice_wonder', 'wonderland', 'alice@example.com');
 
 -- Insert data into the products table
-INSERT INTO products (product_name, price, stock) VALUES 
-('Laptop', 1500.00, 50),
-('Smartphone', 800.00, 200),
-('Headphones', 150.00, 500),
-('Tablet', 400.00, 100);
+INSERT INTO products (product_name, price, stock, image) VALUES 
+('Laptop', 1500.00, 50, 'public/img/laptop.jpg'),
+('Smartphone', 800.00, 200, 'public/img/smartphone.jpg'),
+('Headphones', 150.00, 500, 'public/img/headphones.jpg'),
+('Tablet', 400.00, 100, 'public/img/tablet.jpg');
 
 -- Insert data into the products_detail table
 INSERT INTO products_detail (product_id, description) VALUES 

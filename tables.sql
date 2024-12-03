@@ -11,6 +11,7 @@ CREATE TABLE products (
     product_name TEXT NOT NULL,
     price REAL NOT NULL,                      -- DECIMAL -> REAL (for floating-point numbers)
     stock INTEGER DEFAULT 1000,
+    image TEXT,                               -- 新增字段，用于存储图片路径
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

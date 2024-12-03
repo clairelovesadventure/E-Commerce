@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const fs = require('fs'); // 引入 fs 模块
 const userRoutes = require('./routes/userRoutes');
 const productRoutes = require('./routes/productRoutes');
 const productDetailRoutes = require('./routes/productDetailRoutes');
@@ -11,17 +12,15 @@ const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// 设置静态文件服务
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 所有HTML页面的路由
-app.get(['/', '/product/*'], (req, res) => {
-  if (req.path.startsWith('/product/')) {
-    res.sendFile(path.join(__dirname, 'public/product-detail.html'));
-  } else {
-    res.sendFile(path.join(__dirname, 'public/index.html'));
-  }
-});
+const dbPath = path.join(__dirname, 'db', 'e_commerce.sqlite');
+if (!fs.existsSync(dbPath)) {
+  console.error(`Database file not found at ${dbPath}`);
+  process.exit(1);
+} else {
+  console.log(`Database file found at ${dbPath}`);
+}
 
 app.use(userRoutes);
 app.use(productRoutes);

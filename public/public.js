@@ -15,158 +15,159 @@
 "use strict";
 
 (function () {
-  window.products = [
-    {
-      id: "1",
-      name: "Sony WH-1000XM4 Wireless Noise Cancelling Headphones",
-      price: 349.99,
-      description: "Industry-leading noise cancellation with Dual Noise Sensor microphones. Up to 30-hour battery life with quick charging (10 min charge for 5 hours of playback).",
-      images: [
-        "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800",
-        "https://images.unsplash.com/photo-1578319439584-104c94d37305?w=800"
-      ],
-      category: "Electronics",
-      brand: "Sony",
-      inStock: true,
-      rating: 4.8,
-      reviews: 2547
-    },
-    {
-      id: "2",
-      name: "Patagonia Men's Better Sweater Fleece Jacket",
-      price: 139.00,
-      description: "Made with 100% recycled polyester fleece with a sweater-knit face and a warm, fleece interior.",
-      images: [
-        "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800",
-        "https://images.unsplash.com/photo-1541519481457-763224276691?w=800"
-      ],
-      category: "Clothing",
-      brand: "Patagonia",
-      inStock: true,
-      rating: 4.7,
-      reviews: 1832
-    },
-    {
-      id: "3",
-      name: "Apple MacBook Pro 14-inch (2023)",
-      price: 1999.00,
-      description: "Apple M2 Pro chip, 16GB RAM, 512GB SSD, Liquid Retina XDR display, up to 18 hours battery life.",
-      images: [
-        "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
-        "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
-      ],
-      category: "Electronics",
-      brand: "Apple",
-      inStock: true,
-      rating: 4.9,
-      reviews: 892
-    },
-    {
-      id: "4",
-      name: "Nintendo Switch OLED Model",
-      price: 349.99,
-      description: "7-inch OLED screen, enhanced audio, wide adjustable stand, 64 GB internal storage.",
-      images: [
-        "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=800",
-        "https://images.unsplash.com/photo-1617096200347-cb04ae810b1d?w=800"
-      ],
-      category: "Gaming",
-      brand: "Nintendo",
-      inStock: true,
-      rating: 4.8,
-      reviews: 3421
-    },
-    {
-      id: "5",
-      name: "Samsung 49\" Odyssey G9 Gaming Monitor",
-      price: 1399.99,
-      description: "49-inch QLED gaming monitor with Dual QHD resolution, 240Hz refresh rate, 1ms response time.",
-      images: [
-        "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=800",
-        "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=800"
-      ],
-      category: "Electronics",
-      brand: "Samsung",
-      inStock: true,
-      rating: 4.6,
-      reviews: 567
-    },
-    {
-      id: "6",
-      name: "Philips Hue White and Color Ambiance Starter Kit",
-      price: 199.99,
-      description: "Smart LED bulbs that can be controlled via app or voice commands. Create the perfect atmosphere with 16 million colors.",
-      images: [
-        "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800",
-        "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800"
-      ],
-      category: "Smart Home",
-      brand: "Philips",
-      inStock: true,
-      rating: 4.7,
-      reviews: 2134
-    },
-    {
-      id: "7",
-      name: "DJI Mini 3 Pro Drone",
-      price: 759.00,
-      description: "Lightweight drone with 4K/60fps video, 48MP photos, and up to 34 minutes of flight time.",
-      images: [
-        "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
-        "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
-      ],
-      category: "Electronics",
-      brand: "DJI",
-      inStock: true,
-      rating: 4.8,
-      reviews: 743
-    },
-    {
-      id: "8",
-      name: "Dyson V15 Detect Absolute",
-      price: 749.99,
-      description: "Cordless vacuum with laser dust detection, HEPA filtration, and up to 60 minutes run time.",
-      images: [
-        "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800",
-        "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800"
-      ],
-      category: "Home Appliances",
-      brand: "Dyson",
-      inStock: true,
-      rating: 4.7,
-      reviews: 1256
-    },
-    {
-      id: "9",
-      name: "LEGO Star Wars Millennium Falcon",
-      price: 159.99,
-      description: "Detailed LEGO replica of the iconic Millennium Falcon, includes 7 minifigures.",
-      images: [
-        "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=800",
-        "https://images.unsplash.com/photo-1472457897821-70d3819a0e24?w=800"
-      ],
-      category: "Toys",
-      brand: "LEGO",
-      inStock: true,
-      rating: 4.9,
-      reviews: 4521
-    },
-    {
-      id: "10",
-      name: "Bose QuietComfort Earbuds II",
-      price: 299.00,
-      description: "True wireless earbuds with personalized noise cancellation and high-fidelity audio.",
-      images: [
-        "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800",
-        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
-      ],
-      category: "Electronics",
-      brand: "Bose",
-      inStock: true,
-      rating: 4.6,
-      reviews: 892
-    }
-  ];
+  // window.products = [
+  //   {
+  //     id: "1",
+  //     name: "Sony WH-1000XM4 Wireless Noise Cancelling Headphones",
+  //     price: 349.99,
+  //     description: "Industry-leading noise cancellation with Dual Noise Sensor microphones. Up to 30-hour battery life with quick charging (10 min charge for 5 hours of playback).",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800",
+  //       "https://images.unsplash.com/photo-1578319439584-104c94d37305?w=800"
+  //     ],
+  //     category: "Electronics",
+  //     brand: "Sony",
+  //     inStock: true,
+  //     rating: 4.8,
+  //     reviews: 2547
+  //   },
+  //   {
+  //     id: "2",
+  //     name: "Patagonia Men's Better Sweater Fleece Jacket",
+  //     price: 139.00,
+  //     description: "Made with 100% recycled polyester fleece with a sweater-knit face and a warm, fleece interior.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800",
+  //       "https://images.unsplash.com/photo-1541519481457-763224276691?w=800"
+  //     ],
+  //     category: "Clothing",
+  //     brand: "Patagonia",
+  //     inStock: true,
+  //     rating: 4.7,
+  //     reviews: 1832
+  //   },
+  //   {
+  //     id: "3",
+  //     name: "Apple MacBook Pro 14-inch (2023)",
+  //     price: 1999.00,
+  //     description: "Apple M2 Pro chip, 16GB RAM, 512GB SSD, Liquid Retina XDR display, up to 18 hours battery life.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
+  //       "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
+  //     ],
+  //     category: "Electronics",
+  //     brand: "Apple",
+  //     inStock: true,
+  //     rating: 4.9,
+  //     reviews: 892
+  //   },
+  //   {
+  //     id: "4",
+  //     name: "Nintendo Switch OLED Model",
+  //     price: 349.99,
+  //     description: "7-inch OLED screen, enhanced audio, wide adjustable stand, 64 GB internal storage.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=800",
+  //       "https://images.unsplash.com/photo-1617096200347-cb04ae810b1d?w=800"
+  //     ],
+  //     category: "Gaming",
+  //     brand: "Nintendo",
+  //     inStock: true,
+  //     rating: 4.8,
+  //     reviews: 3421
+  //   },
+  //   {
+  //     id: "5",
+  //     name: "Samsung 49\" Odyssey G9 Gaming Monitor",
+  //     price: 1399.99,
+  //     description: "49-inch QLED gaming monitor with Dual QHD resolution, 240Hz refresh rate, 1ms response time.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=800",
+  //       "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=800"
+  //     ],
+  //     category: "Electronics",
+  //     brand: "Samsung",
+  //     inStock: true,
+  //     rating: 4.6,
+  //     reviews: 567
+  //   },
+  //   {
+  //     id: "6",
+  //     name: "Philips Hue White and Color Ambiance Starter Kit",
+  //     price: 199.99,
+  //     description: "Smart LED bulbs that can be controlled via app or voice commands. Create the perfect atmosphere with 16 million colors.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800",
+  //       "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800"
+  //     ],
+  //     category: "Smart Home",
+  //     brand: "Philips",
+  //     inStock: true,
+  //     rating: 4.7,
+  //     reviews: 2134
+  //   },
+  //   {
+  //     id: "7",
+  //     name: "DJI Mini 3 Pro Drone",
+  //     price: 759.00,
+  //     description: "Lightweight drone with 4K/60fps video, 48MP photos, and up to 34 minutes of flight time.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
+  //       "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
+  //     ],
+  //     category: "Electronics",
+  //     brand: "DJI",
+  //     inStock: true,
+  //     rating: 4.8,
+  //     reviews: 743
+  //   },
+  //   {
+  //     id: "8",
+  //     name: "Dyson V15 Detect Absolute",
+  //     price: 749.99,
+  //     description: "Cordless vacuum with laser dust detection, HEPA filtration, and up to 60 minutes run time.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800",
+  //       "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800"
+  //     ],
+  //     category: "Home Appliances",
+  //     brand: "Dyson",
+  //     inStock: true,
+  //     rating: 4.7,
+  //     reviews: 1256
+  //   },
+  //   {
+  //     id: "9",
+  //     name: "LEGO Star Wars Millennium Falcon",
+  //     price: 159.99,
+  //     description: "Detailed LEGO replica of the iconic Millennium Falcon, includes 7 minifigures.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=800",
+  //       "https://images.unsplash.com/photo-1472457897821-70d3819a0e24?w=800"
+  //     ],
+  //     category: "Toys",
+  //     brand: "LEGO",
+  //     inStock: true,
+  //     rating: 4.9,
+  //     reviews: 4521
+  //   },
+  //   {
+  //     id: "10",
+  //     name: "Bose QuietComfort Earbuds II",
+  //     price: 299.00,
+  //     description: "True wireless earbuds with personalized noise cancellation and high-fidelity audio.",
+  //     images: [
+  //       "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800",
+  //       "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
+  //     ],
+  //     category: "Electronics",
+  //     brand: "Bose",
+  //     inStock: true,
+  //     rating: 4.6,
+  //     reviews: 892
+  //   }
+  // ];
+  window.product = [];
 
   // 支持模块导出
   if (typeof module !== 'undefined' && module.exports) {
@@ -185,7 +186,30 @@
     
     // Initialize cart functionality if we're on the products page
     if (document.querySelector('.product-grid')) {
-      displayProducts(window.products, 0, window.products.length);
+      fetchProducts()
+      .then(products => {
+        window.products = products;
+        displayProducts(products, 0, products.length);
+      })
+      .catch(error => console.error("Failed to fetch products:", error));
+    }
+  }
+
+  /**
+   * Fetches products data from the backend API.
+   * @returns {Promise<Array>} - A promise that resolves with an array of product objects.
+   */
+  async function fetchProducts() {
+    try {
+      const response = await fetch('/e_commerce/products');
+      if (!response.ok) {
+        throw new Error(`Failed to fetch products: ${response.statusText}`);
+      }
+      const products = await response.json();
+      return products;
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      return [];
     }
   }
 
@@ -286,8 +310,12 @@
    * @param {string} productId - The ID of the product to display.
    */
   window.displayProductDetails = function (productId) {
+    if (!window.products) {
+      console.error("Product data not loaded yet.");
+      return;
+    }
+  
     const product = window.products.find(p => p.id === productId);
-
     if (!product) {
       console.error("Product not found.");
       return;
