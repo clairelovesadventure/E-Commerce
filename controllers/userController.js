@@ -1,6 +1,50 @@
 const userService = require('../services/userService');
 
 const userController = {
+  async register(req, res) {
+    const { username, password, email } = req.body;
+    try {
+      // Check if user already exists
+      const existingUser = await userService.getUserByUsername(username);
+      if (existingUser) {
+        return res.status(400).json({ message: 'Username already exists' });
+      }
+
+      // Create new user
+      await userService.createUser(username, password, email);
+      res.status(201).json({ message: 'Registration successful' });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  },
+
+  async login(req, res) {
+    const { username, password } = req.body;
+    try {
+      const user = await userService.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ message: 'Invalid username or password' });
+      }
+
+      // Verify password
+      if (user.password !== password) { // In production, use proper password hashing
+        return res.status(401).json({ message: 'Invalid username or password' });
+      }
+
+      // Create session or token here if needed
+      res.json({ 
+        message: 'Login successful',
+        user: {
+          id: user.id,
+          username: user.username,
+          email: user.email
+        }
+      });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  },
+
   async createUser(req, res) {
     const { username, password, email } = req.body;
     try {

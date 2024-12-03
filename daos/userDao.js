@@ -20,6 +20,11 @@ const userDao = {
     const db = await getDBConnection();
     return db.run('DELETE FROM users WHERE user_id = ?', [id]);
   },
+
+  async getUserByUsername(username) {
+    const db = await getDBConnection();
+    return db.get('SELECT * FROM users WHERE username = ?', [username]);
+  }
 };
 
 module.exports = userDao;

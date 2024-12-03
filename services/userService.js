@@ -16,6 +16,10 @@ const userService = {
   async deleteUser(id) {
     return userDao.deleteUser(id);
   },
+
+  async getUserByUsername(username) {
+    return userDao.getUserByUsername(username);
+  }
 };
 
 module.exports = userService;

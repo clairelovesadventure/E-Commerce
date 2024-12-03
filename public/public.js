@@ -19,11 +19,10 @@
       id: "1",
       name: "Sony WH-1000XM4 Wireless Noise Cancelling Headphones",
       price: 349.99,
-      description: "Industry-leading noise cancellation with Dual Noise Sensor microphones. Up to 30-hour battery life with quick charging (10 min charge for 5 hours of playback). Touch Sensor controls to pause/play/skip tracks, control volume, activate your voice assistant, and answer phone calls. Superior call quality with precise voice pickup. Multipoint pairing allows you to quickly switch between two devices.",
+      description: "Industry-leading noise cancellation with Dual Noise Sensor microphones. Up to 30-hour battery life with quick charging (10 min charge for 5 hours of playback).",
       images: [
-        "https://m.media-amazon.com/images/I/71o8Q5XJS5L._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81d0PKT2RBL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81NZX2WDqrL._AC_SL1500_.jpg"
+        "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800",
+        "https://images.unsplash.com/photo-1578319439584-104c94d37305?w=800"
       ],
       category: "Electronics",
       brand: "Sony",
@@ -35,126 +34,136 @@
       id: "2",
       name: "Patagonia Men's Better Sweater Fleece Jacket",
       price: 139.00,
-      description: "Made with 100% recycled polyester fleece with a sweater-knit face and a warm, fleece interior. Features a full-length zipper with zip-through collar, zippered chest pocket and handwarmer pockets. Fair Trade Certified™ sewn. Perfect for layering in cold weather or as a standalone piece in mild conditions.",
+      description: "Made with 100% recycled polyester fleece with a sweater-knit face and a warm, fleece interior.",
       images: [
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800",
-        "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=800",
-        "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=800"
+        "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800",
+        "https://images.unsplash.com/photo-1541519481457-763224276691?w=800"
       ],
       category: "Clothing",
       brand: "Patagonia",
       inStock: true,
       rating: 4.7,
-      reviews: 1832,
-      sizes: ["S", "M", "L", "XL"],
-      colors: ["Navy", "Gray", "Black", "Green"]
+      reviews: 1832
     },
     {
       id: "3",
-      name: "Le Creuset Enameled Cast Iron Dutch Oven",
-      price: 369.95,
-      description: "45% larger handles that provide a sure grip, even with oven mitts. The superior heat distribution and retention of le creuset enameled cast iron. An advanced sand-colored interior enamel with even more resistance to wear. Colorful, long-lasting exterior enamel that resists chipping and cracking. Built-in lid stabilizers provide a secure, no-slide fit.",
+      name: "Apple MacBook Pro 14-inch (2023)",
+      price: 1999.00,
+      description: "Apple M2 Pro chip, 16GB RAM, 512GB SSD, Liquid Retina XDR display, up to 18 hours battery life.",
       images: [
-        "https://images.unsplash.com/photo-1545794827-6bfac46d0788?w=800",
-        "https://images.unsplash.com/photo-1585837575652-267c041d77d4?w=800",
-        "https://images.unsplash.com/photo-1591223203791-05138dc53c05?w=800"
-      ],
-      category: "Kitchen",
-      brand: "Le Creuset",
-      inStock: true,
-      rating: 4.9,
-      reviews: 1245,
-      capacity: "5.5 Qt",
-      colors: ["Flame", "Marine", "White", "Cherry"]
-    },
-    {
-      id: "4",
-      name: "Dyson V15 Detect Absolute Cordless Vacuum",
-      price: 749.99,
-      description: "Engineered to detect hidden dust as small as 10 microns and equipped with an acoustic piezo sensor to enable scientific proof of what's been removed. Features a precisely-angled laser that makes invisible dust visible on hard floors. Up to 60 minutes of fade-free runtime. Whole-machine HEPA filtration traps 99.99% of particles.",
-      images: [
-        "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800",
-        "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800",
-        "https://images.unsplash.com/photo-1584792286710-aa70146a76e8?w=800"
-      ],
-      category: "Home Appliances",
-      brand: "Dyson",
-      inStock: true,
-      rating: 4.6,
-      reviews: 892,
-      warranty: "2 years"
-    },
-    {
-      id: "5",
-      name: "Nintendo Switch OLED Model",
-      price: 349.99,
-      description: "7-inch OLED screen provides vivid colors and crisp contrast. Wide adjustable stand for comfortable viewing angles. 64 GB internal storage. Enhanced audio for handheld and tabletop play. Wired LAN port for stable online play. Includes white Joy-Con controllers and a Nintendo Switch dock with a wired LAN port.",
-      images: [
-        "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_2.0/c_scale,w_800/ncom/en_US/switch/site-design-update/hardware/switch/nintendo-switch-oled-model-white-set/gallery/image01",
-        "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_2.0/c_scale,w_800/ncom/en_US/switch/site-design-update/hardware/switch/nintendo-switch-oled-model-white-set/gallery/image02",
-        "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_2.0/c_scale,w_800/ncom/en_US/switch/site-design-update/hardware/switch/nintendo-switch-oled-model-white-set/gallery/image03"
-      ],
-      category: "Gaming",
-      brand: "Nintendo",
-      inStock: false,
-      rating: 4.9,
-      reviews: 3421,
-      storage: "64GB",
-      color: "White"
-    },
-    {
-      id: "6",
-      name: "Philips Hue White and Color Ambiance Starter Kit",
-      price: 199.99,
-      description: "Smart LED bulbs that can be controlled via app or voice commands. Create the perfect atmosphere with 16 million colors and warm to cool white light. Includes Bridge hub for smart home integration. Compatible with Alexa, Google Assistant, and Apple HomeKit. Set timers, routines, and scenes for automated lighting.",
-      images: [
-        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800",
-        "https://images.unsplash.com/photo-1499678329028-101435549a4e?w=800",
-        "https://images.unsplash.com/photo-1533729590644-695ded775a63?w=800"
-      ],
-      category: "Smart Home",
-      brand: "Philips",
-      inStock: true,
-      rating: 4.7,
-      reviews: 2156,
-      bulbType: "A19 E26",
-      kitContents: ["3 Color Bulbs", "1 Bridge", "1 Dimmer Switch"]
-    },
-    {
-      id: "7",
-      name: "Vitamix 5200 Blender Professional-Grade",
-      price: 549.95,
-      description: "Variable Speed Control lets you refine every texture with culinary precision, from the smoothest purées to the heartiest soups. Aircraft-grade stainless steel blades. Self-cleaning with a drop of dish soap and warm water. 64-ounce container perfect for family meals and entertaining.",
-      images: [
-        "https://images.unsplash.com/photo-1544233726-9f1d2b27be8b?w=800",
-        "https://images.unsplash.com/photo-1561668048-fe9c092832bf?w=800",
-        "https://images.unsplash.com/photo-1522675378371-f1cf16a0fc0a?w=800"
-      ],
-      category: "Kitchen Appliances",
-      brand: "Vitamix",
-      inStock: true,
-      rating: 4.8,
-      reviews: 1876,
-      warranty: "7 years",
-      power: "1380 watts"
-    },
-    {
-      id: "8",
-      name: "Apple iPad Air (5th Generation)",
-      price: 599.00,
-      description: "10.9-inch Liquid Retina display with True Tone and P3 wide color. M1 chip for next-level performance. 12MP Ultra Wide front camera with Center Stage. USB-C connector for charging and accessories. Works with Apple Pencil (2nd generation) and Magic Keyboard.",
-      images: [
-        "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-wifi-blue-202203",
-        "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-cell-blue-202203",
-        "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-storage-select-202203"
+        "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
+        "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
       ],
       category: "Electronics",
       brand: "Apple",
       inStock: true,
       rating: 4.9,
-      reviews: 4521,
-      storage: ["64GB", "256GB"],
-      colors: ["Space Gray", "Starlight", "Pink", "Purple", "Blue"]
+      reviews: 892
+    },
+    {
+      id: "4",
+      name: "Nintendo Switch OLED Model",
+      price: 349.99,
+      description: "7-inch OLED screen, enhanced audio, wide adjustable stand, 64 GB internal storage.",
+      images: [
+        "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=800",
+        "https://images.unsplash.com/photo-1617096200347-cb04ae810b1d?w=800"
+      ],
+      category: "Gaming",
+      brand: "Nintendo",
+      inStock: true,
+      rating: 4.8,
+      reviews: 3421
+    },
+    {
+      id: "5",
+      name: "Samsung 49\" Odyssey G9 Gaming Monitor",
+      price: 1399.99,
+      description: "49-inch QLED gaming monitor with Dual QHD resolution, 240Hz refresh rate, 1ms response time.",
+      images: [
+        "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=800",
+        "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=800"
+      ],
+      category: "Electronics",
+      brand: "Samsung",
+      inStock: true,
+      rating: 4.6,
+      reviews: 567
+    },
+    {
+      id: "6",
+      name: "Philips Hue White and Color Ambiance Starter Kit",
+      price: 199.99,
+      description: "Smart LED bulbs that can be controlled via app or voice commands. Create the perfect atmosphere with 16 million colors.",
+      images: [
+        "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800",
+        "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800"
+      ],
+      category: "Smart Home",
+      brand: "Philips",
+      inStock: true,
+      rating: 4.7,
+      reviews: 2134
+    },
+    {
+      id: "7",
+      name: "DJI Mini 3 Pro Drone",
+      price: 759.00,
+      description: "Lightweight drone with 4K/60fps video, 48MP photos, and up to 34 minutes of flight time.",
+      images: [
+        "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800",
+        "https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=800"
+      ],
+      category: "Electronics",
+      brand: "DJI",
+      inStock: true,
+      rating: 4.8,
+      reviews: 743
+    },
+    {
+      id: "8",
+      name: "Dyson V15 Detect Absolute",
+      price: 749.99,
+      description: "Cordless vacuum with laser dust detection, HEPA filtration, and up to 60 minutes run time.",
+      images: [
+        "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800",
+        "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800"
+      ],
+      category: "Home Appliances",
+      brand: "Dyson",
+      inStock: true,
+      rating: 4.7,
+      reviews: 1256
+    },
+    {
+      id: "9",
+      name: "LEGO Star Wars Millennium Falcon",
+      price: 159.99,
+      description: "Detailed LEGO replica of the iconic Millennium Falcon, includes 7 minifigures.",
+      images: [
+        "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=800",
+        "https://images.unsplash.com/photo-1472457897821-70d3819a0e24?w=800"
+      ],
+      category: "Toys",
+      brand: "LEGO",
+      inStock: true,
+      rating: 4.9,
+      reviews: 4521
+    },
+    {
+      id: "10",
+      name: "Bose QuietComfort Earbuds II",
+      price: 299.00,
+      description: "True wireless earbuds with personalized noise cancellation and high-fidelity audio.",
+      images: [
+        "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
+      ],
+      category: "Electronics",
+      brand: "Bose",
+      inStock: true,
+      rating: 4.6,
+      reviews: 892
     }
   ];
 
@@ -197,38 +206,40 @@
               </a>
             </div>
             
-            <nav class="main-nav">
-              <ul class="nav-list">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="products.html" class="nav-link">Products</a></li>
-                <li>
-                  <a href="cart.html" class="nav-link cart-link">
-                    <span class="cart-icon">🛒</span>
-                    <span class="cart-count" id="cartCount">0</span>
-                  </a>
-                </li>
-                <li><a href="orders.html" class="nav-link">Orders</a></li>
-              </ul>
-            </nav>
+            <div class="nav-section">
+              <nav class="main-nav">
+                <ul class="nav-list">
+                  <li><a href="index.html" class="nav-link">Home</a></li>
+                  <li><a href="products.html" class="nav-link">Products</a></li>
+                  <li><a href="orders.html" class="nav-link">Orders</a></li>
+                  <li>
+                    <a href="cart.html" class="nav-link cart-link">
+                      <span class="cart-icon">🛒</span>
+                      <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
 
-            <div class="user-section">
-              ${username 
-                ? `
-                  <div class="user-menu">
-                    <span class="user-greeting">Welcome, ${username}</span>
-                    <button class="logout-btn" id="logout">
-                      <span class="logout-icon">⟲</span>
-                      <span>Logout</span>
-                    </button>
-                  </div>
-                `
-                : `
-                  <div class="auth-buttons">
-                    <a href="auth.html" class="auth-link login">Login</a>
-                    <a href="auth.html" class="auth-link register">Register</a>
-                  </div>
-                `
-              }
+              <div class="user-section">
+                ${username 
+                  ? `
+                    <div class="user-menu">
+                      <span class="user-greeting">Hi, ${username}!</span>
+                      <button class="logout-btn" id="logout">
+                        <span class="logout-icon">⟲</span>
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  `
+                  : `
+                    <div class="auth-buttons">
+                      <a href="auth.html" class="auth-link login">Login</a>
+                      <a href="register.html" class="auth-link register">Register</a>
+                    </div>
+                  `
+                }
+              </div>
             </div>
           </div>
         </header>
