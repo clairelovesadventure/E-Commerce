@@ -13,8 +13,8 @@
   window.addEventListener("load", init);
 
   function init() {
-    const pathParts = window.location.pathname.split('/');
-    const productId = pathParts[pathParts.length - 1];
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
     if (productId) {
       loadProductDetails(productId);
     }
@@ -25,47 +25,69 @@
 
   async function loadProductDetails(productId) {
     try {
-      const response = await fetch(`/api/products_detail/${productId}`);
-      if (!response.ok) {
-        throw new Error('Product not found');
+      // 并行请求基础信息和详情信息
+      const [productResponse, productDetailResponse] = await Promise.all([
+        fetch(`/e_commerce/products/${productId}`), // 基础信息 API
+        fetch(`/e_commerce/products_detail/${productId}`)  // 详情信息 API
+      ]);
+  
+      // 检查响应状态
+      if (!productResponse.ok || !productDetailResponse.ok) {
+        throw new Error('Product or Product Detail not found');
       }
-      const product = await response.json();
-      displayProductDetails(product);
+  
+      // 解析 JSON 数据
+      const product = await productResponse.json();
+      const productDetail = await productDetailResponse.json();
+  
+      // 解析 images 字段（如果是字符串）
+      if (productDetail.images && typeof productDetail.images === 'string') {
+        productDetail.images = JSON.parse(productDetail.images);
+      }
+  
+      // 合并基础信息和详情信息
+      const fullProductDetails = { ...product, ...productDetail };
+  
+      // 调用展示函数
+      displayProductDetails(fullProductDetails);
     } catch (error) {
       console.error('Error loading product details:', error);
-      document.querySelector('.product-detail').innerHTML = 
+      document.querySelector('.product-detail').innerHTML =
         '<p class="error">Sorry, this product could not be found.</p>';
     }
   }
 
   function displayProductDetails(product) {
     // 设置商品ID
-    document.querySelector('.product-detail').dataset.productId = product.id;
-    
+    document.querySelector('.product-detail').dataset.productId = product.product_id;
+
     // 设置主图片
     const mainImage = document.getElementById('main-image');
-    mainImage.src = product.image_url || 'default-product-image.jpg';
-    mainImage.alt = product.name;
+    mainImage.src = product.image || 'default-product-image.jpg';
+    mainImage.alt = product.product_name;
 
     // 设置商品信息
-    document.getElementById('product-name').textContent = product.name;
+    document.getElementById('product-name').textContent = product.product_name;
     document.getElementById('product-price').textContent = `¥${product.price.toFixed(2)}`;
-    document.getElementById('product-description').textContent = product.description;
+    document.getElementById('product-description').textContent = product.description || 'No description available';
 
     // 设置缩略图
-    if (product.images && product.images.length > 0) {
-      const thumbnailContainer = document.querySelector('.thumbnail-images');
-      thumbnailContainer.innerHTML = '';
+    const thumbnailContainer = document.querySelector('.thumbnail-images');
+    thumbnailContainer.innerHTML = ''; // 清空旧缩略图
+    if (Array.isArray(product.images) && product.images.length > 0) {
       product.images.forEach(image => {
         const thumbnail = document.createElement('img');
         thumbnail.src = image;
-        thumbnail.alt = product.name;
+        thumbnail.alt = product.product_name;
         thumbnail.classList.add('thumbnail');
         thumbnail.addEventListener('click', () => {
           mainImage.src = image;
         });
         thumbnailContainer.appendChild(thumbnail);
       });
+    } else {
+      // 如果没有有效的 images，显示占位提示
+      thumbnailContainer.innerHTML = '<p>No additional images available</p>';
     }
   }
 

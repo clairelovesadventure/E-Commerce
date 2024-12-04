@@ -27,12 +27,18 @@
    */
   async function handleLogin(event) {
     event.preventDefault();
-    const username = document.getElementById("login-username").value;
-    const password = document.getElementById("login-password").value;
+
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value.trim();
     const errorMessage = document.getElementById("error-message");
 
-    // Clear previous error messages
-    errorMessage.textContent = '';
+    // 清空之前的错误信息
+    errorMessage.textContent = "";
+
+    if (!username || !password) {
+      errorMessage.textContent = "Username and password cannot be empty.";
+      return;
+    }
 
     try {
       const response = await fetch('/api/login', {
@@ -40,28 +46,28 @@
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          username: username,
-          password: password
-        })
+        body: JSON.stringify({ username, password })
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        // 登录成功，保存用户信息到 sessionStorage
-        sessionStorage.setItem('loggedInUser', JSON.stringify({
-          username: username,
-          ...data
-        }));
-        window.location.href = "index.html";
+        // 使用 data.user.id 确保正确存储 userId
+        if (data.user && data.user.id) {
+          sessionStorage.setItem('loggedInUser', JSON.stringify({
+            username: data.user.username, // 从返回数据存储用户名
+            userId: data.user.id          // 使用正确的字段
+          }));
+          window.location.href = "index.html";
+        } else {
+          errorMessage.textContent = "Login successful, but user ID is missing from response.";
+        }
       } else {
-        // 登录失败，显示错误信息
-        errorMessage.textContent = data.message || 'Invalid username or password.';
+        errorMessage.textContent = data.message || "Invalid username or password.";
       }
     } catch (error) {
       console.error('Error:', error);
-      errorMessage.textContent = 'An error occurred. Please try again later.';
+      errorMessage.textContent = "An error occurred. Please try again later.";
     }
   }
 })();

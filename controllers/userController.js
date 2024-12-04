@@ -35,7 +35,7 @@ const userController = {
       res.json({ 
         message: 'Login successful',
         user: {
-          id: user.id,
+          id: user.user_id,
           username: user.username,
           email: user.email
         }

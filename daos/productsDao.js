@@ -20,6 +20,22 @@ const productsDao = {
     const db = await getDBConnection();
     return db.run('DELETE FROM products WHERE product_id = ?', [productId]);
   },
+
+  async getProductById(productId) {
+    const db = await getDBConnection();
+    const query = `
+      SELECT product_id, product_name, price, stock, image, category, brand, 
+             rating, reviews, in_stock, created_at
+      FROM products
+      WHERE product_id = ?;
+    `;
+    try {
+      const product = await db.get(query, [productId]);
+      return product;
+    } catch (error) {
+      throw new Error(`Error fetching product by ID: ${error.message}`);
+    }
+  }
 };
 
 module.exports = productsDao;

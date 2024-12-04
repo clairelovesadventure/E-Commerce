@@ -195,23 +195,34 @@
     }
   }
 
-  /**
-   * Fetches products data from the backend API.
-   * @returns {Promise<Array>} - A promise that resolves with an array of product objects.
-   */
-  async function fetchProducts() {
-    try {
-      const response = await fetch('/e_commerce/products');
-      if (!response.ok) {
-        throw new Error(`Failed to fetch products: ${response.statusText}`);
-      }
-      const products = await response.json();
-      return products;
-    } catch (error) {
-      console.error("Error fetching products:", error);
-      return [];
+/**
+ * Fetches products data from the backend API and maps it to the expected format.
+ * @returns {Promise<Array>} - A promise that resolves with an array of product objects.
+ */
+async function fetchProducts() {
+  try {
+    const response = await fetch('/e_commerce/products');
+    if (!response.ok) {
+      throw new Error(`Failed to fetch products: ${response.statusText}`);
     }
+    const products = await response.json();
+    return products.map(product => ({
+      id: product.product_id,
+      name: product.product_name,
+      price: product.price,
+      images: [product.image],
+      inStock: product.stock > 0,
+      description: product.description || '',
+      rating: product.rating || 0,
+      reviews: product.reviews || 0,
+      brand: product.brand || 'Unknown',       // 确保 brand 有默认值
+      category: product.category || 'Misc'
+    }));
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    return [];
   }
+}
 
   /**
    * Loads the header with navigation links, cart count, and user login status.
@@ -325,6 +336,9 @@
     document.getElementById("product-name").textContent = product.name;
     document.getElementById("product-price").textContent = `¥${product.price.toFixed(2)}`;
     document.getElementById("product-description").textContent = product.description;
+    document.getElementById("product-brand").textContent = product.brand;
+    document.getElementById("product-category").textContent = product.category;
+
 
     const mainImage = document.getElementById("main-image");
     mainImage.src = product.images[0];
@@ -435,7 +449,7 @@
       // Add click event for product details
       productItem.addEventListener('click', function(event) {
         if (!event.target.classList.contains('addToCartButton')) {
-          window.location.href = `/product/${product.id}`;
+          window.location.href = `product-detail.html?id=${product.id}`;
         }
       });
 

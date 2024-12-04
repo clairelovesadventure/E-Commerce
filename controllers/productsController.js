@@ -40,6 +40,16 @@ const productsController = {
       res.status(500).json({ error: err.message });
     }
   },
+
+  async getProduct(req, res) {
+    try {
+      const productId = parseInt(req.params.id, 10);
+      const product = await productsService.getProductById(productId);
+      res.status(200).json(product);
+    } catch (error) {
+      res.status(404).json({ error: error.message });
+    }
+  },
 };
 
 module.exports = productsController;

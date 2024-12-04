@@ -16,6 +16,17 @@ const productsService = {
   async deleteProduct(productId) {
     return productsDao.deleteProduct(productId);
   },
+
+  async getProductById(id) {
+    if (!id || isNaN(id)) {
+      throw new Error('Invalid product ID');
+    }
+    const product = await productsDao.getProductById(id);
+    if (!product) {
+      throw new Error('Product not found');
+    }
+    return product;
+  },
 };
 
 module.exports = productsService;

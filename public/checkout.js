@@ -60,51 +60,68 @@
     document.getElementById('shipping-fee').innerText = '¥' + shippingFee.toFixed(2);
     document.getElementById('total-price').innerText = '¥' + totalPrice.toFixed(2);
   }
-
-  function submitOrder(event) {
+  
+  async function submitOrder(event) {
     event.preventDefault();
-
+  
     const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
     if (!loggedInUser) {
       window.location.href = "auth.html";
       return;
     }
-
+  
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     if (Object.keys(cart).length === 0) {
       alert("Your cart is empty!");
       return;
     }
-
+  
     const form = document.getElementById("checkout-form");
     const formData = new FormData(form);
     const billingInfo = {};
     formData.forEach((value, key) => {
       billingInfo[key] = value;
     });
-
+  
     const orderId = "ORD" + Date.now();
     const orderItems = Object.entries(cart).map(([productId, item]) => ({
       productId,
-      productName: item.productName,
-      productPrice: item.productPrice,
-      quantity: item.quantity
+      price: parseFloat(item.productPrice), // 转换为数字
+      quantity: parseInt(item.quantity, 10) // 转换为整数
     }));
-
-    const orders = JSON.parse(sessionStorage.getItem("orders")) || {};
-    orders[orderId] = {
+  
+    const totalPrice = orderItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  
+    const orderData = {
       orderId,
-      userId: loggedInUser.username,
+      userId: loggedInUser.userId,
       date: new Date().toISOString(),
+      totalPrice,
       items: orderItems,
       billingInfo
     };
-
-    sessionStorage.setItem("orders", JSON.stringify(orders));
-    localStorage.removeItem("cart");
-    window.updateCartCount();
-    
-    alert("Order placed successfully!");
-    window.location.href = "orders.html";
+  
+    try {
+      const response = await fetch("/e_commerce/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(orderData)
+      });
+  
+      if (!response.ok) {
+        throw new Error(`Failed to place order: ${response.statusText}`);
+      }
+  
+      localStorage.removeItem("cart");
+      window.updateCartCount();
+      alert("Order placed successfully!");
+      window.location.href = "orders.html";
+    } catch (error) {
+      console.error("Error submitting order:", error);
+      alert("Failed to place order. Please try again later.");
+    }
   }
+
 })();
