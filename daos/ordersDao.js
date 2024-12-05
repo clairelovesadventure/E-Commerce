@@ -48,9 +48,10 @@ const ordersDao = {
     try {
       const ordersQuery = `
         SELECT o.order_id, o.total_price, o.order_date, 
-               i.product_id, i.quantity, i.price
+               i.product_id, i.quantity, i.price, p.product_name
         FROM orders o
         JOIN order_items i ON o.order_id = i.order_id
+        JOIN products p ON  i.product_id = p.product_id
         WHERE o.user_id = ?
         ORDER BY o.order_date DESC
       `;
@@ -59,7 +60,7 @@ const ordersDao = {
       // 处理查询结果，按订单分组
       const orders = {};
       rows.forEach(row => {
-        const { order_id, total_price, order_date, product_id, quantity, price } = row;
+        const { order_id, total_price, order_date, product_id, product_name, quantity, price } = row;
 
         if (!orders[order_id]) {
           orders[order_id] = {
@@ -72,6 +73,7 @@ const ordersDao = {
 
         orders[order_id].items.push({
           productId: product_id,
+          productName: product_name,
           quantity,
           price
         });

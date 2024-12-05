@@ -167,7 +167,7 @@
   //     reviews: 892
   //   }
   // ];
-  window.product = [];
+  window.products = [];
 
   // 支持模块导出
   if (typeof module !== 'undefined' && module.exports) {
@@ -521,7 +521,7 @@ async function fetchProducts() {
    */
   window.addToCart = function (productId, productName, productPrice, quantity = 1) {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
-    
+    // console.log(cart);
     if (cart[productId]) {
       cart[productId].quantity += quantity;
     } else {
@@ -531,8 +531,9 @@ async function fetchProducts() {
         quantity
       };
     }
-    
+    // console.log(cart);
     localStorage.setItem("cart", JSON.stringify(cart));
+    // console.log(JSON.parse(localStorage.getItem("cart")));
     updateCartCount();
   }
 

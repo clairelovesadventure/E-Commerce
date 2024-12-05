@@ -70,6 +70,7 @@
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     if (cart[productId]) {
       cart[productId].quantity = parseInt(newQuantity);
+      // console.log(cart);
       localStorage.setItem("cart", JSON.stringify(cart));
       loadCartItems();
       window.updateCartCount();
@@ -79,6 +80,7 @@
   function removeItem(productId) {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     delete cart[productId];
+    // console.log(cart);
     localStorage.setItem("cart", JSON.stringify(cart));
     loadCartItems();
     window.updateCartCount();
