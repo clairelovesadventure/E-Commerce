@@ -35,6 +35,42 @@ const productsDao = {
     } catch (error) {
       throw new Error(`Error fetching product by ID: ${error.message}`);
     }
+  },
+  
+  async searchProducts(query, category) {
+    const db = await getDBConnection();
+    
+    let sql = `
+      SELECT 
+        product_id, product_name, price, stock, image, category, brand, 
+        rating, reviews, 
+        in_stock, 
+        created_at
+      FROM products
+      WHERE 1=1
+    `;
+    const params = [];
+    if (query) {
+      sql += ' AND product_name LIKE ?';
+      params.push(`%${query}%`);
+    }
+    
+    if (category) {
+      sql += ' AND category = ?';
+      params.push(category);
+    }
+  
+    try {
+      const products = await db.all(sql, params);
+  
+      // 将 `in_stock` 转换为布尔值
+      return products.map(product => ({
+        ...product,
+        in_stock: !!product.in_stock // 转换为布尔值
+      }));
+    } catch (error) {
+      throw new Error(`Error searching products: ${error.message}`);
+    }
   }
 };
 

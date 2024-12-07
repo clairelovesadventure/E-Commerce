@@ -9,6 +9,7 @@ const productDetailRoutes = require('./routes/productDetailRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const orderItemRoutes = require('./routes/orderItemRoutes');
 const cartRoutes = require('./routes/cartRoutes');
+const searchRoutes = require('./routes/search');
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -60,6 +61,7 @@ async function startServer() {
     app.use(orderRoutes);
     app.use(orderItemRoutes);
     app.use(cartRoutes);
+    app.use(searchRoutes);
 
     const PORT = 8000;
     app.listen(PORT, () => {

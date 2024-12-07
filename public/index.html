@@ -32,6 +32,7 @@
   <script src="banner.js" defer></script>
   <script src="sidebar.js" defer></script>
   <script src="index.js" defer></script>
+  <script src="search.js" defer></script>
 </head>
 
 <body>
@@ -62,6 +63,10 @@
 
     <!-- 主要内容区域 -->
     <main class="main-content">
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" placeholder="Search products...">
+        <button id="search-button" class="search-button">Search</button>
+      </div>
       <section class="featured-products">
         <div class="section-header">
           <h2>Popular Products</h2>
