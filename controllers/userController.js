@@ -84,6 +84,22 @@ const userController = {
       res.status(500).json({ error: err.message });
     }
   },
+
+  async checkLoginStatus(req, res) {
+    try {
+      // 检查用户是否已登录
+      const isLoggedIn = req.session && req.session.user;
+      res.json({ 
+        isLoggedIn: !!isLoggedIn,
+        user: isLoggedIn ? {
+          id: req.session.user.id,
+          username: req.session.user.username
+        } : null
+      });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  },
 };
 
 module.exports = userController;
