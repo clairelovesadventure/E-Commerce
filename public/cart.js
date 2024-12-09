@@ -22,7 +22,7 @@
   }
 
   function loadCartItems() {
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     const cartItemsContainer = document.getElementById("cart-items");
     const emptyCartMessage = document.getElementById("empty-cart-message");
     const cartContent = document.getElementById("cart-content");
@@ -67,21 +67,21 @@
   }
 
   window.updateQuantity = function(productId, newQuantity) {
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     if (cart[productId]) {
       cart[productId].quantity = parseInt(newQuantity);
       // console.log(cart);
-      localStorage.setItem("cart", JSON.stringify(cart));
+      sessionStorage.setItem("cart", JSON.stringify(cart));
       loadCartItems();
       window.updateCartCount();
     }
   }
 
   function removeItem(productId) {
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     delete cart[productId];
     // console.log(cart);
-    localStorage.setItem("cart", JSON.stringify(cart));
+    sessionStorage.setItem("cart", JSON.stringify(cart));
     loadCartItems();
     window.updateCartCount();
   }

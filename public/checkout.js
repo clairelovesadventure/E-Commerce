@@ -29,7 +29,7 @@
   }
 
   function calculateOrderSummary() {
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     let subtotal = 0;
 
     const cartItemsContainer = document.getElementById("order-items");
@@ -70,7 +70,7 @@
       return;
     }
   
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     if (Object.keys(cart).length === 0) {
       alert("Your cart is empty!");
       return;
@@ -114,7 +114,7 @@
         throw new Error(`Failed to place order: ${response.statusText}`);
       }
   
-      localStorage.removeItem("cart");
+      sessionStorage.removeItem("cart");
       window.updateCartCount();
       alert("Order placed successfully!");
       window.location.href = "orders.html";

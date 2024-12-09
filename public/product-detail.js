@@ -101,7 +101,7 @@
     }
 
     // 获取现有购物车数据
-    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    let cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
     // 检查商品是否已在购物车中
     if (cart[productId]) {
       // 如果商品已存在，增加数量
@@ -116,7 +116,7 @@
     }
 
     // 保存更新后的购物车数据
-    localStorage.setItem('cart', JSON.stringify(cart));
+    sessionStorage.setItem('cart', JSON.stringify(cart));
     window.updateCartCount();
   }
 })();

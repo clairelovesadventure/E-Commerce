@@ -552,7 +552,7 @@ async function fetchProducts() {
    * @param {number} [quantity=1] - The quantity to add.
    */
   window.addToCart = function (productId, productName, productPrice, quantity = 1) {
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     // console.log(cart);
     if (cart[productId]) {
       cart[productId].quantity += quantity;
@@ -564,8 +564,7 @@ async function fetchProducts() {
       };
     }
     // console.log(cart);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    // console.log(JSON.parse(localStorage.getItem("cart")));
+    sessionStorage.setItem("cart", JSON.stringify(cart));
     updateCartCount();
   }
 
@@ -579,7 +578,7 @@ async function fetchProducts() {
       return;
     }
 
-    const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
     if (Object.keys(cart).length === 0) {
       alert("Your cart is empty!");
       return;
@@ -595,7 +594,8 @@ async function fetchProducts() {
     const cartCountElement = document.getElementById("cartCount");
     if (cartCountElement) {
       try {
-        const cart = JSON.parse(localStorage.getItem("cart")) || {};
+        const cart = JSON.parse(sessionStorage.getItem("cart")) || {};
+        console.log(cart);
         const totalItems = Object.values(cart).reduce((total, item) => total + item.quantity, 0);
         cartCountElement.textContent = totalItems;
       } catch (error) {
