@@ -141,17 +141,13 @@
       productCard.className = "product-card";
       productCard.innerHTML = `
         <img src="${product.image}" alt="${product.product_name}" class="product-image">
-        <div class="product-info">
-          <h3 class="product-name">${product.product_name}</h3>
-          <p class="product-price">$${product.price.toFixed(2)}</p>
-          <div class="product-rating">
-            <span class="rating">★ ${product.rating}</span>
-            <span class="reviews">(${product.reviews} reviews)</span>
-          </div>
-          <button class="add-to-cart-btn" data-product-id="${product.product_id}">
-            Add to Cart
-          </button>
+        <h3 class="product-name">${product.product_name}</h3>
+        <p class="product-price">$${product.price.toFixed(2)}</p>
+        <div class="product-rating">
+          <span class="rating">★ ${product.rating}</span>
+          <span class="reviews">(${product.reviews} reviews)</span>
         </div>
+        <button class="add-to-cart-btn" data-product-id="${product.product_id}">Add to Cart</button>
       `;
       productGrid.appendChild(productCard);
     });

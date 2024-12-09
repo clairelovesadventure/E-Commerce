@@ -252,26 +252,24 @@ async function fetchProducts() {
               </nav>
 
               <div class="user-section">
-                <div class="cart-menu">
-                  <a href="cart.html" class="nav-link cart-link">
-                    <span class="cart-icon">🛒</span>
-                    <span class="cart-count" id="cartCount">0</span>
-                  </a>
-                </div>
+                <a href="cart.html" class="nav-link cart-link">
+                  <span class="cart-icon">🛒</span>
+                  <span class="cart-count" id="cartCount">0</span>
+                </a>
                 ${username 
                   ? `
                     <div class="user-menu">
                       <span class="user-greeting">Hi, ${username}!</span>
                       <button class="logout-btn" id="logout">
                         <span class="logout-icon">⟲</span>
-                        <span>Logout</span>
+                        Logout
                       </button>
                     </div>
                   `
                   : `
                     <div class="auth-buttons">
                       <a href="auth.html" class="auth-link login">Login</a>
-                      <a href="register.html" class="auth-link register">Register</a>
+                      <a href="auth.html" class="auth-link register">Register</a>
                     </div>
                   `
                 }
@@ -415,7 +413,7 @@ async function fetchProducts() {
 
       productItem.innerHTML = `
         <div class="product-image">
-          <img src="${product.images[0]}" alt="${product.name}">
+          <img src="${product.images[0]}" alt="${product.name}" style="transition: opacity 0.3s ease-in-out;">
           ${stockBadge}
           <div class="product-brand">${product.brand}</div>
         </div>
@@ -436,6 +434,26 @@ async function fetchProducts() {
           </div>
         </div>
       `;
+
+      // 替换轮播代码为鼠标悬停效果
+      const img = productItem.querySelector('img');
+      const images = [product.images[0], product.images[0].replace(".jpg", "2.jpg")];
+
+      img.addEventListener('mouseenter', () => {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = images[1];
+          img.style.opacity = '1';
+        }, 300);
+      });
+
+      img.addEventListener('mouseleave', () => {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = images[0];
+          img.style.opacity = '1';
+        }, 300);
+      });
 
       // Add click event listener for the Add to Cart button
       const addToCartButton = productItem.querySelector('.addToCartButton');
@@ -474,43 +492,19 @@ async function fetchProducts() {
   /**
    * Adds click event listeners to product items for navigation to product details.
    */
-  window.handleAddToCartClick = function () {
-    const addToCartButtons = document.querySelectorAll(".addToCartButton");
-    addToCartButtons.forEach(button => {
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-
-        // 检查用户是否已登录
-        const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-        if (!loggedInUser) {
-          alert('Please login first to add items to cart');
-          window.location.href = 'auth.html';
+  window.handleProductItemClick = function () {
+    const productItems = document.querySelectorAll(".product-item");
+    productItems.forEach(item => {
+      item.addEventListener("click", function (event) {
+        if (event.target.classList.contains("addToCartButton")) {
           return;
         }
-
-        const productCard = event.target.closest(".product-card");
-        if (productCard) {
-          const productId = productCard.getAttribute("data-product-id");
-          const productName = productCard.querySelector(".product-name").textContent;
-          const productPriceText = productCard.querySelector(".product-price").textContent;
-          const productPrice = parseFloat(productPriceText.replace(/[^0-9.]/g, ''));
-          
-          if (productId && productName && !isNaN(productPrice)) {
-            addToCart(productId, productName, productPrice);
-            // Show feedback to user
-            const button = event.target;
-            const originalText = button.textContent;
-            button.textContent = "Added to Cart!";
-            button.disabled = true;
-            setTimeout(() => {
-              button.textContent = originalText;
-              button.disabled = false;
-            }, 2000);
-          } else {
-            console.error("Failed to retrieve product details:", { productId, productName, productPrice });
-          }
+        const productId = item.getAttribute("data-product-id");
+        if (productId) {
+          window.location.href = `/product/${productId}`;
+        } else {
+          console.error("Product ID not found.");
         }
-        event.stopPropagation();
       });
     });
   }

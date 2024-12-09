@@ -156,6 +156,12 @@ img { max-width: 100%; }
   transform: translateY(-2px);
 }
 
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .cart-icon {
   display: flex;
   align-items: center;
@@ -163,7 +169,6 @@ img { max-width: 100%; }
   cursor: pointer;
   padding: 0.5rem;
   transition: var(--transition-timing);
-  position: relative;
 }
 
 .cart-icon:hover {
@@ -180,7 +185,10 @@ img { max-width: 100%; }
   padding: 2px 6px;
   font-size: var(--fs-9);
   min-width: 18px;
-  text-align: center;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .user-section {

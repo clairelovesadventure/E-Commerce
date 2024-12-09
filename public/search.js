@@ -20,17 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       productCard.innerHTML = `
         <img src="${product.images[0]}" alt="${product.name}" class="product-image">
-        <div class="product-info">
-          <h3 class="product-name">${product.name}</h3>
-          <p class="product-price">$${product.price.toFixed(2)}</p>
-          <div class="product-rating">
-            <span class="rating">★ ${product.rating}</span>
-            <span class="reviews">(${product.reviews} reviews)</span>
-          </div>
-          <button class="add-to-cart-btn" data-product-id="${product.id}">
-            Add to Cart
-          </button>
+        <h3 class="product-name">${product.name}</h3>
+        <p class="product-price">$${product.price.toFixed(2)}</p>
+        <div class="product-rating">
+          <span class="rating">★ ${product.rating}</span>
+          <span class="reviews">(${product.reviews} reviews)</span>
         </div>
+        <button class="add-to-cart-btn" data-product-id="${product.id}">Add to Cart</button>
       `;
       
       productGrid.appendChild(productCard);
