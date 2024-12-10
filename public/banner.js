@@ -17,6 +17,7 @@
     }
   ];
 
+  const SLIDE_WIDTH_PERCENT = 100; // 幻灯片宽度百分比
   const SLIDE_INTERVAL = 5000; // 自动轮播间隔时间
 
   window.addEventListener("load", initBanner);
@@ -37,7 +38,7 @@
      * @param {number} index - The index of the slide to display.
      */
     function goToSlide(index) {
-      track.style.transform = `translateX(-${index * 100}%)`;
+      track.style.transform = `translateX(-${index * SLIDE_WIDTH_PERCENT}%)`;
       currentSlide = index;
       updateDots();
     }
@@ -79,13 +80,13 @@
       const dot = document.createElement("div");
       dot.className = `banner-dot ${index === 0 ? "active" : ""}`;
       dot.addEventListener("click", () => {
-        const track = document.querySelector(".banner-track");
-        const currentSlide = track.style.transform.match(/-([0-9]+)/)[1] / 100;
+        const currentTrack = document.querySelector(".banner-track");
+        const currentSlideIndex = currentTrack.style.transform.match(/-([0-9]+)/)[1] / SLIDE_WIDTH_PERCENT;
         const dots = document.querySelectorAll(".banner-dot");
-        dots.forEach((dot, index) => {
-          dot.classList.toggle("active", index === currentSlide);
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentSlideIndex);
         });
-        track.style.transform = `translateX(-${index * 100}%)`;
+        currentTrack.style.transform = `translateX(-${index * SLIDE_WIDTH_PERCENT}%)`;
       });
       navContainer.appendChild(dot);
     });

@@ -11,6 +11,9 @@
 (function() {
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the cart page by loading cart items and setting up the header and footer.
+   */
   function init() {
     if (!window.isLoggedIn()) {
       window.location.href = "auth.html";

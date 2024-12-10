@@ -62,6 +62,10 @@
     }
   }
 
+  /**
+   * Handles successful login by storing user information and redirecting.
+   * @param {Object} data - The response data from the server.
+   */
   function handleLoginSuccess(data) {
     const errorMessage = document.getElementById("error-message");
     if (data.user && data.user.id) {
@@ -75,6 +79,10 @@
     }
   }
 
+  /**
+   * Handles login error by displaying an error message.
+   * @param {Object} data - The response data from the server.
+   */
   function handleLoginError(data) {
     const errorMessage = document.getElementById("error-message");
     errorMessage.textContent = data.message || "Invalid username or password.";
