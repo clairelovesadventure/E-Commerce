@@ -33,7 +33,7 @@
     const emptyCartMessage = document.getElementById("empty-cart-message");
     const cartContent = document.getElementById("cart-content");
     const totalPriceElement = document.getElementById("total-price");
-    
+
     // 清理无效的购物车项目
     let hasInvalidItems = false;
     Object.entries(cart).forEach(([productId, item]) => {
@@ -61,7 +61,12 @@
       const row = document.createElement("tr");
       row.innerHTML = `
         <td>${item.name}</td>
-        <td>¥${item.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+        <td>
+          ¥${item.price.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })}
+        </td>
         <td>
           <div class="quantity">
             <button class="quantity-btn minus" onclick="updateQuantity('${productId}', ${item.quantity - 1})">−</button>
@@ -69,7 +74,12 @@
             <button class="quantity-btn plus" onclick="updateQuantity('${productId}', ${item.quantity + 1})">+</button>
           </div>
         </td>
-        <td>¥${(item.price * item.quantity).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+        <td>
+          ¥${(item.price * item.quantity).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })}
+        </td>
         <td>
           <button class="remove-btn" onclick="removeFromCart('${productId}')">
             <i class="fas fa-trash"></i> Remove
@@ -96,7 +106,10 @@
     emptyMessage.style.display = "none";
     content.style.display = "block";
     let total = Object.values(cart).reduce((sum, item) => sum + item.price * item.quantity, 0);
-    totalElement.textContent = `¥${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    totalElement.textContent = `¥${total.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })}`;
   }
 
   /**
@@ -139,16 +152,15 @@
   window.placeOrder = function() {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     if (Object.keys(cart).length === 0) {
-      console.log("Your cart is empty.");
+      alert("Your cart is empty.");
       return;
     }
 
     // Proceed with order placement logic
-    console.log("Order placed:", cart);
+    alert("Order placed successfully!");
     localStorage.removeItem("cart");
     loadCartItems();
     window.updateCartCount();
-    console.log("Order placed successfully!");
 
     // 跳转到结账页面
     window.location.href = "checkout.html";

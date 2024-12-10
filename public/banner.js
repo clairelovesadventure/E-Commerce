@@ -77,18 +77,18 @@
       slide.innerHTML = `<img src="${image.url}" alt="${image.alt}">`;
       track.appendChild(slide);
 
-      const dot = document.createElement("div");
-      dot.className = `banner-dot ${index === 0 ? "active" : ""}`;
-      dot.addEventListener("click", () => {
+      const dotElement = document.createElement("div");
+      dotElement.className = `banner-dot ${index === 0 ? "active" : ""}`;
+      dotElement.addEventListener("click", () => {
         const currentTrack = document.querySelector(".banner-track");
         const currentSlideIndex = currentTrack.style.transform.match(/-([0-9]+)/)[1] / SLIDE_WIDTH_PERCENT;
         const dots = document.querySelectorAll(".banner-dot");
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle("active", idx === currentSlideIndex);
+        dots.forEach((dotElem, idx) => {
+          dotElem.classList.toggle("active", idx === currentSlideIndex);
         });
         currentTrack.style.transform = `translateX(-${index * SLIDE_WIDTH_PERCENT}%)`;
       });
-      navContainer.appendChild(dot);
+      navContainer.appendChild(dotElement);
     });
   }
 })();
