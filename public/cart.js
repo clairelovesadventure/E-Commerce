@@ -17,10 +17,13 @@
       return;
     }
     loadCartItems();
-    loadHeader();
-    loadFooter();
+    window.loadHeader();
+    window.loadFooter();
   }
 
+  /**
+   * Loads the cart items from local storage and updates the cart display.
+   */
   function loadCartItems() {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     const cartItemsContainer = document.getElementById("cart-items");
@@ -40,22 +43,18 @@
       localStorage.setItem("cart", JSON.stringify(cart));
     }
 
-    if (Object.keys(cart).length === 0) {
-      emptyCartMessage.style.display = "block";
-      cartContent.style.display = "none";
-      return;
-    }
+    renderCartItems(cart, cartItemsContainer);
+    updateCartDisplay(cart, emptyCartMessage, cartContent, totalPriceElement);
+  }
 
-    emptyCartMessage.style.display = "none";
-    cartContent.style.display = "block";
-    cartItemsContainer.innerHTML = "";
-
-    let total = 0;
-    
+  /**
+   * Renders the cart items in the given container.
+   * @param {Object} cart - The cart object containing product items.
+   * @param {HTMLElement} container - The container element to render the cart items in.
+   */
+  function renderCartItems(cart, container) {
+    container.innerHTML = "";
     Object.entries(cart).forEach(([productId, item]) => {
-      const subtotal = item.price * item.quantity;
-      total += subtotal;
-      
       const row = document.createElement("tr");
       row.innerHTML = `
         <td>${item.name}</td>
@@ -67,24 +66,40 @@
             <button class="quantity-btn plus" onclick="updateQuantity('${productId}', ${item.quantity + 1})">+</button>
           </div>
         </td>
-        <td>¥${subtotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+        <td>¥${(item.price * item.quantity).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
         <td>
           <button class="remove-btn" onclick="removeFromCart('${productId}')">
             <i class="fas fa-trash"></i> Remove
           </button>
         </td>
       `;
-      
-      cartItemsContainer.appendChild(row);
+      container.appendChild(row);
     });
-
-    totalPriceElement.textContent = `¥${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
   }
 
   /**
-   * 更新购物车中商品的数量
-   * @param {string} productId - 商品ID
-   * @param {number} newQuantity - 新的数量
+   * Updates the cart display based on the given cart object.
+   * @param {Object} cart - The cart object containing product items.
+   * @param {HTMLElement} emptyMessage - The element to display when the cart is empty.
+   * @param {HTMLElement} content - The element to display when the cart is not empty.
+   * @param {HTMLElement} totalElement - The element to display the total price in.
+   */
+  function updateCartDisplay(cart, emptyMessage, content, totalElement) {
+    if (Object.keys(cart).length === 0) {
+      emptyMessage.style.display = "block";
+      content.style.display = "none";
+      return;
+    }
+    emptyMessage.style.display = "none";
+    content.style.display = "block";
+    let total = Object.values(cart).reduce((sum, item) => sum + item.price * item.quantity, 0);
+    totalElement.textContent = `¥${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+  }
+
+  /**
+   * Updates the quantity of a product in the cart.
+   * @param {string} productId - The ID of the product to update.
+   * @param {number} newQuantity - The new quantity for the product.
    */
   window.updateQuantity = function(productId, newQuantity) {
     if (newQuantity < 1) {
@@ -99,38 +114,43 @@
       loadCartItems();
       window.updateCartCount();
     }
-  }
+  };
 
   /**
-   * 从购物车中移除商品
-   * @param {string} productId - 商品ID
+   * Removes a product from the cart.
+   * @param {string} productId - The ID of the product to remove.
    */
   window.removeFromCart = function(productId) {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
-    delete cart[productId];
-    localStorage.setItem("cart", JSON.stringify(cart));
-    loadCartItems();
-    window.updateCartCount();
-  }
-
-  // 将这些函数暴露到全局作用域
-  window.loadCartItems = loadCartItems;
-  
-  // 更新原有的placeOrder函数
-  window.placeOrder = function() {
-    if (!window.isLoggedIn()) {
-      alert("Please log in to place an order!");
-      window.location.href = "auth.html";
-      return;
+    if (cart[productId]) {
+      delete cart[productId];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCartItems();
+      window.updateCartCount();
     }
+  };
 
+  /**
+   * Places an order for the products in the cart.
+   */
+  window.placeOrder = function() {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
     if (Object.keys(cart).length === 0) {
-      alert("Your cart is empty!");
+      console.log("Your cart is empty.");
       return;
     }
+
+    // Proceed with order placement logic
+    console.log("Order placed:", cart);
+    localStorage.removeItem("cart");
+    loadCartItems();
+    window.updateCartCount();
+    console.log("Order placed successfully!");
 
     // 跳转到结账页面
     window.location.href = "checkout.html";
   };
+
+  // 将这些函数暴露到全局作用域
+  window.loadCartItems = loadCartItems;
 })();

@@ -46,28 +46,37 @@
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({username, password})
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        // 使用 data.user.id 确保正确存储 userId
-        if (data.user && data.user.id) {
-          sessionStorage.setItem('loggedInUser', JSON.stringify({
-            username: data.user.username, // 从返回数据存储用户名
-            userId: data.user.id          // 使用正确的字段
-          }));
-          window.location.href = "index.html";
-        } else {
-          errorMessage.textContent = "Login successful, but user ID is missing from response.";
-        }
+        handleLoginSuccess(data);
       } else {
-        errorMessage.textContent = data.message || "Invalid username or password.";
+        handleLoginError(data);
       }
     } catch (error) {
       console.error('Error:', error);
       errorMessage.textContent = "An error occurred. Please try again later.";
     }
+  }
+
+  function handleLoginSuccess(data) {
+    const errorMessage = document.getElementById("error-message");
+    if (data.user && data.user.id) {
+      sessionStorage.setItem('loggedInUser', JSON.stringify({
+        username: data.user.username,
+        userId: data.user.id
+      }));
+      window.location.href = "index.html";
+    } else {
+      errorMessage.textContent = "Login successful, but user ID is missing from response.";
+    }
+  }
+
+  function handleLoginError(data) {
+    const errorMessage = document.getElementById("error-message");
+    errorMessage.textContent = data.message || "Invalid username or password.";
   }
 })();
