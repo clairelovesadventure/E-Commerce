@@ -63,6 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const products = await response.json();
+
+      if (!Array.isArray(products)) {
+        return;
+      }
+
       const formattedProducts = products.map(product => ({
         id: product.product_id,
         name: product.product_name,

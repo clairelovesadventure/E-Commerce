@@ -7,7 +7,7 @@ exports.searchProducts = async (req, res) => {
 
     // 查询和类别至少需要提供一个
     if (!query && !category) {
-      return res.status(400).json({ error: 'Query or category is required for search.' });
+      return res.status(200).json({});
     }
 
     // 调用服务层进行搜索

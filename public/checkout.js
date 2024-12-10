@@ -111,7 +111,16 @@
     const shippingFee = subtotal > 0 ? 10 : 0;
     const totalPrice = subtotal + shippingFee;
   
+    // 从用户信息中获取 user_id（假设 user_id 存储在 localStorage 或通过 window.user 获取）
+    const userId = JSON.parse(sessionStorage.getItem("loggedInUser")).userId || window.user?.id;
+    if (!userId) {
+      alert("User information is missing. Please log in again.");
+      window.location.href = "auth.html";
+      return;
+    }
+  
     const orderData = {
+      userId, // 添加 user_id
       orderId,
       date: new Date().toISOString(),
       subtotal,
@@ -122,12 +131,24 @@
     };
   
     try {
-      // 这里可以添加向服务器发送订单的代码
-      console.log("Order placed:", orderData);
-      
+      // 向服务器发送订单数据
+      const response = await fetch('/e_commerce/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(orderData)
+      });
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+  
+      const result = await response.json();
+      console.log("Order placed:", result);
       // 清空购物车
       localStorage.removeItem("cart");
-      
+  
       // 显示成功消息并跳转
       alert("Order placed successfully! Order ID: " + orderId);
       window.location.href = "index.html";
@@ -136,4 +157,6 @@
       alert("Failed to place order. Please try again.");
     }
   }
+
+
 })();
