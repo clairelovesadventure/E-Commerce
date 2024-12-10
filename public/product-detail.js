@@ -100,23 +100,17 @@
       return;
     }
 
-    // 获取现有购物车数据
-    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    // 检查商品是否已在购物车中
-    if (cart[productId]) {
-      // 如果商品已存在，增加数量
-      cart[productId].quantity += quantity;
-    } else {
-      // 如果商品不存在，添加新的商品条目
-      cart[productId] = {
-        productName: productName, // 假设 productName 已定义
-        productPrice: productPrice, // 假设 productPrice 已定义
-        quantity: quantity
-      };
+    // 获取商品名称和价格
+    const name = document.getElementById('product-name').textContent;
+    const priceText = document.getElementById('product-price').textContent;
+    const price = parseFloat(priceText.replace('¥', ''));
+
+    if (!name || isNaN(price)) {
+      alert('Invalid product information');
+      return;
     }
 
-    // 保存更新后的购物车数据
-    localStorage.setItem('cart', JSON.stringify(cart));
-    window.updateCartCount();
+    // 使用全局的 addToCart 函数
+    window.addToCart(productId, name, price, quantity);
   }
 })();

@@ -44,19 +44,129 @@
   margin-right: 10px;
 }
 
-.order-summary p {
-  font-size: 18px;
-  margin-bottom: 10px;
+.billing-details,
+.payment-method,
+.order-summary {
+  background-color: #f8f9fa;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
 }
 
-.order-summary #total-price {
-  font-weight: bold;
-  color: #e74c3c;
+.billing-details h3,
+.payment-method h3,
+.order-summary h3 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e9ecef;
 }
 
-#checkout-form button[type="submit"] {
-  padding: 12px 24px;
-  font-size: 16px;
-  cursor: pointer;
+.order-items {
   width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.order-items th,
+.order-items td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.order-items th {
+  background-color: #e9ecef;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.order-items td {
+  color: #495057;
+}
+
+.order-items tr:last-child td {
+  border-bottom: 2px solid #dee2e6;
+}
+
+.order-summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  color: #495057;
+}
+
+.order-summary p:last-child {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #dee2e6;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+
+/* 价格列的对齐方式 */
+.order-items th:nth-child(2),
+.order-items td:nth-child(2),
+.order-items th:nth-child(4),
+.order-items td:nth-child(4) {
+  text-align: right;
+}
+
+/* 数量列的对齐方式 */
+.order-items th:nth-child(3),
+.order-items td:nth-child(3) {
+  text-align: center;
+}
+
+/* 商品名称列的宽度 */
+.order-items th:first-child,
+.order-items td:first-child {
+  width: 40%;
+}
+
+/* 总计金额的样式 */
+#subtotal,
+#shipping-fee,
+#total-price {
+  font-family: monospace;
+  min-width: 100px;
+  text-align: right;
+}
+
+/* 支付方式选项的样式 */
+.payment-method label {
+  display: block;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.payment-method label:hover {
+  background-color: #e9ecef;
+}
+
+.payment-method input[type="radio"] {
+  margin-right: 1rem;
+}
+
+/* 提交按钮样式 */
+#checkout-form button[type="submit"] {
+  width: 100%;
+  padding: 1rem;
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#checkout-form button[type="submit"]:hover {
+  background-color: #27ae60;
 }

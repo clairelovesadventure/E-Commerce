@@ -252,24 +252,24 @@ async function fetchProducts() {
               </nav>
 
               <div class="user-section">
+                <a href="cart.html" class="nav-link cart-link">
+                  <span class="cart-icon">🛒</span>
+                  ${username ? '<span class="cart-count" id="cartCount">0</span>' : ''}
+                </a>
                 ${username 
                   ? `
                     <div class="user-menu">
-                      <a href="cart.html" class="nav-link cart-link">
-                        <span class="cart-icon">🛒</span>
-                        <span class="cart-count" id="cartCount">0</span>
-                      </a>
                       <span class="user-greeting">Hi, ${username}!</span>
                       <button class="logout-btn" id="logout">
                         <span class="logout-icon">⟲</span>
-                        <span>Logout</span>
+                        Logout
                       </button>
                     </div>
                   `
                   : `
                     <div class="auth-buttons">
                       <a href="auth.html" class="auth-link login">Login</a>
-                      <a href="register.html" class="auth-link register">Register</a>
+                      <a href="auth.html" class="auth-link register">Register</a>
                     </div>
                   `
                 }
@@ -280,7 +280,11 @@ async function fetchProducts() {
       `;
 
       headerPlaceholder.innerHTML = headerHTML;
-      updateCartCount();
+      
+      // 只在用户登录时更新购物车数量
+      if (username) {
+        updateCartCount();
+      }
 
       if (username) {
         document.getElementById("logout").addEventListener("click", window.handleLogout);
@@ -292,6 +296,18 @@ async function fetchProducts() {
         ordersLink.addEventListener('click', function(e) {
           if (!username) {
             e.preventDefault();
+            window.location.href = 'auth.html';
+          }
+        });
+      }
+
+      // 添加购物车页面的访问限制
+      const cartLink = headerPlaceholder.querySelector('a[href="cart.html"]');
+      if (cartLink) {
+        cartLink.addEventListener('click', function(e) {
+          if (!username) {
+            e.preventDefault();
+            alert('Please login first to view cart');
             window.location.href = 'auth.html';
           }
         });
@@ -361,7 +377,7 @@ async function fetchProducts() {
     const addToCartButton = document.querySelector(".addToCartButton");
     addToCartButton.addEventListener("click", function () {
       const quantity = parseInt(document.getElementById("quantity").value, 10) || 1;
-      addToCart(product.id, product.name, product.price, quantity);
+      window.addToCart(product.id, product.name, product.price, quantity);
     });
   };
 
@@ -401,7 +417,7 @@ async function fetchProducts() {
 
       productItem.innerHTML = `
         <div class="product-image">
-          <img src="${product.images[0]}" alt="${product.name}">
+          <img src="${product.images[0]}" alt="${product.name}" style="transition: opacity 0.3s ease-in-out;">
           ${stockBadge}
           <div class="product-brand">${product.brand}</div>
         </div>
@@ -416,35 +432,32 @@ async function fetchProducts() {
           <p class="product-description">${product.description.substring(0, 100)}...</p>
           <div class="product-price-row">
             <p class="product-price">¥${product.price.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
-            <button class="btn btn-primary addToCartButton" ${!product.inStock ? 'disabled' : ''}>
+            <button class="btn btn-primary addToCartButton" ${!product.inStock ? 'disabled' : ''} onclick="window.addToCart('${product.id}', '${product.name}', ${product.price})">
               ${product.inStock ? 'Add to Cart' : 'Out of Stock'}
             </button>
           </div>
         </div>
       `;
 
-      // Add click event listener for the Add to Cart button
-      const addToCartButton = productItem.querySelector('.addToCartButton');
-      if (addToCartButton && product.inStock) {
-        addToCartButton.addEventListener('click', function(event) {
-          event.preventDefault();
-          event.stopPropagation();
-          
-          // Add to cart
-          addToCart(product.id, product.name, product.price);
-          
-          // Show feedback
-          const button = event.target;
-          const originalText = button.textContent;
-          button.textContent = "Added to Cart!";
-          button.disabled = true;
-          
-          setTimeout(() => {
-            button.textContent = originalText;
-            button.disabled = false;
-          }, 2000);
-        });
-      }
+      // 替换轮播代码为鼠标悬停效果
+      const img = productItem.querySelector('img');
+      const images = [product.images[0], product.images[0].replace(".jpg", "2.jpg")];
+
+      img.addEventListener('mouseenter', () => {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = images[1];
+          img.style.opacity = '1';
+        }, 300);
+      });
+
+      img.addEventListener('mouseleave', () => {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = images[0];
+          img.style.opacity = '1';
+        }, 300);
+      });
 
       // Add click event for product details
       productItem.addEventListener('click', function(event) {
@@ -458,58 +471,11 @@ async function fetchProducts() {
   };
 
   /**
-   * Adds click event listeners to product items for navigation to product details.
+   * Checks if a user is logged in
+   * @returns {boolean} - True if user is logged in, false otherwise
    */
-  window.handleProductItemClick = function () {
-    const productItems = document.querySelectorAll(".product-item");
-    productItems.forEach(item => {
-      item.addEventListener("click", function (event) {
-        if (event.target.classList.contains("addToCartButton")) {
-          return;
-        }
-        const productId = item.getAttribute("data-product-id");
-        if (productId) {
-          window.location.href = `/product/${productId}`;
-        } else {
-          console.error("Product ID not found.");
-        }
-      });
-    });
-  }
-
-  /**
-   * Adds click event listeners to "Add to Cart" buttons for adding products to the cart.
-   */
-  window.handleAddToCartClick = function () {
-    const addToCartButtons = document.querySelectorAll(".addToCartButton");
-    addToCartButtons.forEach(button => {
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-        const productCard = event.target.closest(".product-card");
-        if (productCard) {
-          const productId = productCard.getAttribute("data-product-id");
-          const productName = productCard.querySelector(".product-name").textContent;
-          const productPriceText = productCard.querySelector(".product-price").textContent;
-          const productPrice = parseFloat(productPriceText.replace(/[^0-9.]/g, ''));
-          
-          if (productId && productName && !isNaN(productPrice)) {
-            addToCart(productId, productName, productPrice);
-            // Show feedback to user
-            const button = event.target;
-            const originalText = button.textContent;
-            button.textContent = "Added to Cart!";
-            button.disabled = true;
-            setTimeout(() => {
-              button.textContent = originalText;
-              button.disabled = false;
-            }, 2000);
-          } else {
-            console.error("Failed to retrieve product details:", { productId, productName, productPrice });
-          }
-        }
-        event.stopPropagation();
-      });
-    });
+  window.isLoggedIn = function() {
+    return sessionStorage.getItem("loggedInUser") !== null;
   }
 
   /**
@@ -519,31 +485,51 @@ async function fetchProducts() {
    * @param {number} productPrice - The price of the product.
    * @param {number} [quantity=1] - The quantity to add.
    */
-  window.addToCart = function (productId, productName, productPrice, quantity = 1) {
+  window.addToCart = function(productId, productName, productPrice, quantity = 1) {
+    // 检查是否登录
+    if (!window.isLoggedIn()) {
+      alert("Please log in to add items to cart!");
+      window.location.href = "auth.html";
+      return;
+    }
+
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
-    // console.log(cart);
     if (cart[productId]) {
       cart[productId].quantity += quantity;
     } else {
       cart[productId] = {
-        productName,
-        productPrice,
-        quantity
+        name: productName,
+        price: productPrice,
+        quantity: quantity
       };
     }
-    // console.log(cart);
     localStorage.setItem("cart", JSON.stringify(cart));
-    // console.log(JSON.parse(localStorage.getItem("cart")));
-    updateCartCount();
+    
+    // 更新购物车数量
+    window.updateCartCount();
+
+    // 给用户添加成功的反馈
+    const button = document.querySelector(`[data-product-id="${productId}"] .addToCartButton`);
+    if (button) {
+      const originalText = button.textContent;
+      button.textContent = "Added to Cart! ✓";
+      button.classList.add("added");
+      button.disabled = true;
+
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove("added");
+        button.disabled = false;
+      }, 1500);
+    }
   }
 
   /**
    * Redirects to checkout page if user is logged in and cart is not empty
    */
   window.placeOrder = function() {
-    const loggedInUser = JSON.parse(sessionStorage.getItem("loggedInUser"));
-    if (!loggedInUser) {
-      window.location.href = "auth.html";
+    if (!window.isLoggedIn()) {
+      alert("Please log in to place an order!");
       return;
     }
 
@@ -552,23 +538,28 @@ async function fetchProducts() {
       alert("Your cart is empty!");
       return;
     }
-
     window.location.href = "checkout.html";
   }
 
   /**
    * Updates the cart count displayed in the header.
    */
-  window.updateCartCount = function () {
+  window.updateCartCount = function() {
     const cartCountElement = document.getElementById("cartCount");
     if (cartCountElement) {
       try {
+        // 只在用户登录时显示购物车数量
+        if (!window.isLoggedIn()) {
+          cartCountElement.style.display = "none";
+          return;
+        }
         const cart = JSON.parse(localStorage.getItem("cart")) || {};
         const totalItems = Object.values(cart).reduce((total, item) => total + item.quantity, 0);
         cartCountElement.textContent = totalItems;
+        cartCountElement.style.display = totalItems > 0 ? "inline-block" : "none";
       } catch (error) {
         console.error("Error updating cart count:", error);
-        cartCountElement.textContent = "0";
+        cartCountElement.style.display = "none";
       }
     }
   }
@@ -589,7 +580,10 @@ async function fetchProducts() {
    */
   window.handleLogout = function (event) {
     event.preventDefault();
+    // 清除用户登录信息
     sessionStorage.removeItem("loggedInUser");
+    // 清除购物车数据
+    localStorage.removeItem("cart");
     window.location.reload();
   }
 })();

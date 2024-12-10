@@ -109,12 +109,13 @@
    */
   function getCategoryIcon(categoryName) {
     const icons = {
-      "Electronics": "🔌",
-      "Clothing": "👕",
-      "Kitchen": "🍳",
-      "Home Appliances": "🏠"
+      'Electronics': '🔌',
+      'Fashion': '👔',
+      'Home & Living': '🏠',
+      'Sports & Outdoors': '⚽',
+      'All': '🏪'
     };
-    return icons[categoryName] || "📦"; // 默认图标
+    return icons[categoryName] || '📦';
   }
 
   /**
@@ -134,7 +135,31 @@
       return;
     }
 
-    // 调用全局产品展示函数
-    window.displayProducts(filteredProducts, 0, filteredProducts.length);
+    // 渲染筛选后的产品
+    filteredProducts.forEach(product => {
+      const productCard = document.createElement("div");
+      productCard.className = "product-card";
+      productCard.innerHTML = `
+        <img src="${product.image}" alt="${product.product_name}" class="product-image">
+        <h3 class="product-name">${product.product_name}</h3>
+        <p class="product-price">$${product.price.toFixed(2)}</p>
+        <div class="product-rating">
+          <span class="rating">★ ${product.rating}</span>
+          <span class="reviews">(${product.reviews} reviews)</span>
+        </div>
+        <button class="add-to-cart-btn" data-product-id="${product.product_id}">Add to Cart</button>
+      `;
+      productGrid.appendChild(productCard);
+    });
+
+    // 重新绑定事件监听器
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function(event) {
+        const productId = event.target.dataset.productId;
+        // 这里添加购物车逻辑
+        console.log('Adding product to cart:', productId);
+      });
+    });
   }
 })();
