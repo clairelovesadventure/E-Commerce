@@ -8,20 +8,21 @@
   },
   "author": "Fengrui Cheng, Shuxin Tan",
   "license": "ISC",
-  "description": "",
+  "description": "## Intro For your final project you are tasked with creating a fully-fledged website. This full stack assignment will involve HTML, CSS, client-side JavaScript, server-side JavaScript, and a SQL database (**no file I/O allowed**). This assignment is a mix between a CP and a HW. Although there are specific requirements, like a HW, you have a lot of freedom in how you implement and design your website, like a CP. Since this is a full stack assignment, you might want to include your work in your portfolio. This is allowed, however, you should not post or share **any part** of this assignment until **after the assignment locks on Gradescope.**",
   "devDependencies": {
     "@linthtml/linthtml": "^0.10.1",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",
     "eslint": "^9.14.0",
-    "express": "^4.21.1",
+    "express": "^4.21.2",
     "http-server": "^14.1.1",
     "multer": "^1.4.5-lts.1",
     "mysql2": "^3.11.3",
     "nodemon": "^3.1.7",
     "sequelize": "^6.37.5",
     "sqlite": "^5.1.1",
-    "sqlite3": "^5.0.0",
+    "sqlite3": "^5.1.7",
     "stylelint": "^16.10.0"
-  }
+  },
+  "keywords": []
 }

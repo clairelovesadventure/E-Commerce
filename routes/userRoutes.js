@@ -9,6 +9,5 @@ router.post('/e_commerce/users', userController.createUser);
 router.get('/e_commerce/users', userController.getAllUsers);
 router.put('/e_commerce/users/:id', userController.updateUser);
 router.delete('/e_commerce/users/:id', userController.deleteUser);
-router.get('/e_commerce/check-login', userController.checkLoginStatus);
 
 module.exports = router;

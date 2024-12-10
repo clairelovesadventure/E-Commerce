@@ -158,21 +158,17 @@ img { max-width: 100%; }
 
 .cart-link {
   position: relative;
-  display: inline-flex;
-  align-items: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all var(--transition-speed);
+}
+
+.cart-link:hover {
+  background-color: rgba(255,255,255,0.1);
 }
 
 .cart-icon {
-  display: flex;
-  align-items: center;
-  color: white;
-  cursor: pointer;
-  padding: 0.5rem;
-  transition: var(--transition-timing);
-}
-
-.cart-icon:hover {
-  color: var(--accent-color);
+  font-size: 1.4rem;
 }
 
 .cart-count {
@@ -182,13 +178,12 @@ img { max-width: 100%; }
   background-color: var(--accent-color);
   color: white;
   border-radius: 50%;
-  padding: 2px 6px;
-  font-size: var(--fs-9);
-  min-width: 18px;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  min-width: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .user-section {
@@ -318,104 +313,48 @@ main {
 /* Product Grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, 1fr); /* 每行两个商品 */
   gap: 30px;
   padding: 20px;
-  max-width: 900px;
+  max-width: 900px; /* 减小最大宽度 */
   margin: 0 auto;
 }
 
 .product-card {
   background: white;
-  border-radius: var(--border-radius-md);
-  box-shadow: var(--card-shadow);
-  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  transition: transform var(--transition-timing);
-  cursor: pointer;
-}
-
-/* Add to Cart Button Styles */
-.addToCartButton {
-  background: linear-gradient(135deg, var(--secondary-color), #2980b9);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 25px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.addToCartButton:before {
-  content: "🛒";
-  font-size: 1.1rem;
-}
-
-.addToCartButton:hover {
-  background: linear-gradient(135deg, #2980b9, var(--secondary-color));
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.addToCartButton:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.addToCartButton:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* Added animation for feedback */
-@keyframes addedToCart {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); }
-}
-
-.addToCartButton.added {
-  animation: addedToCart 0.5s ease;
-  background: var(--success-color);
-}
-
-/* Price Row Styles */
-.product-price-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-}
-
-.product-price {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--primary-color);
+  position: relative;
 }
 
 .product-image {
   position: relative;
   width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: var(--border-radius-sm);
+  padding-top: 60%; /* 降低图片高度，使用更扁平的比例 */
+  overflow: hidden;
 }
 
 .product-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
 }
 
 .badge {
@@ -517,24 +456,22 @@ main {
   margin: 0;
 }
 
-.add-to-cart-btn {
-  background-color: var(--secondary-color);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: var(--border-radius-sm);
-  transition: var(--transition-timing);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.addToCartButton {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
-.add-to-cart-btn:hover {
-  background-color: var(--primary-color);
-}
-
-.add-to-cart-btn:disabled {
-  background-color: var(--border-color);
+.addToCartButton:disabled {
+  background-color: #e0e0e0;
   cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.addToCartButton:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Featured Products */
