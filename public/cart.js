@@ -58,36 +58,43 @@
   function renderCartItems(cart, container) {
     container.innerHTML = "";
     Object.entries(cart).forEach(([productId, item]) => {
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td>${item.name}</td>
-        <td>
-          ¥${item.price.toLocaleString(undefined, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-          })}
-        </td>
-        <td>
-          <div class="quantity">
-            <button class="quantity-btn minus" onclick="updateQuantity('${productId}', ${item.quantity - 1})">−</button>
-            <span class="quantity-num">${item.quantity}</span>
-            <button class="quantity-btn plus" onclick="updateQuantity('${productId}', ${item.quantity + 1})">+</button>
-          </div>
-        </td>
-        <td>
-          ¥${(item.price * item.quantity).toLocaleString(undefined, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-          })}
-        </td>
-        <td>
-          <button class="remove-btn" onclick="removeFromCart('${productId}')">
-            <i class="fas fa-trash"></i> Remove
-          </button>
-        </td>
-      `;
+      const row = createCartItemRow(productId, item);
       container.appendChild(row);
     });
+  }
+
+  /**
+   * Creates a table row for a cart item.
+   * @param {string} productId - The ID of the product.
+   * @param {Object} item - The cart item details.
+   * @returns {HTMLElement} The table row element for the cart item.
+   */
+  function createCartItemRow(productId, item) {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>¥${item.price.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}</td>
+      <td>
+        <div class="quantity">
+          <button class="quantity-btn minus" onclick="updateQuantity('${productId}', ${item.quantity - 1})">−</button>
+          <span class="quantity-num">${item.quantity}</span>
+          <button class="quantity-btn plus" onclick="updateQuantity('${productId}', ${item.quantity + 1})">+</button>
+        </div>
+      </td>
+      <td>¥${(item.price * item.quantity).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}</td>
+      <td>
+        <button class="remove-btn" onclick="removeFromCart('${productId}')">
+          <i class="fas fa-trash"></i> Remove
+        </button>
+      </td>
+    `;
+    return row;
   }
 
   /**
@@ -151,18 +158,22 @@
    */
   window.placeOrder = function() {
     const cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const feedbackElement = document.getElementById("feedback");
+    if (!feedbackElement) {
+      console.error("Feedback element not found. Please ensure there is an element with id 'feedback' in the HTML.");
+      return;
+    }
     if (Object.keys(cart).length === 0) {
-      alert("Your cart is empty.");
+      feedbackElement.textContent = "Your cart is empty.";
+      feedbackElement.style.display = "block";
       return;
     }
 
-    // Proceed with order placement logic
-    alert("Order placed successfully!");
+    feedbackElement.textContent = "Order placed successfully!";
+    feedbackElement.style.display = "block";
     localStorage.removeItem("cart");
     loadCartItems();
     window.updateCartCount();
-
-    // 跳转到结账页面
     window.location.href = "checkout.html";
   };
 

@@ -86,7 +86,8 @@
         dots.forEach((dotElem, idx) => {
           dotElem.classList.toggle("active", idx === currentSlideIndex);
         });
-        currentTrack.style.transform = `translateX(-${index * SLIDE_WIDTH_PERCENT}%)`;
+        currentTrack.style.transform = 
+          `translateX(-${index * SLIDE_WIDTH_PERCENT}%)`;
       });
       navContainer.appendChild(dotElement);
     });
