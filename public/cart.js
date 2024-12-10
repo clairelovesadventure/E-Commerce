@@ -73,10 +73,12 @@
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${item.name}</td>
-      <td>¥${item.price.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}</td>
+      <td>
+        ¥${item.price.toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}
+      </td>
       <td>
         <div class="quantity">
           <button class="quantity-btn minus" onclick="updateQuantity('${productId}', ${item.quantity - 1})">−</button>
@@ -84,10 +86,12 @@
           <button class="quantity-btn plus" onclick="updateQuantity('${productId}', ${item.quantity + 1})">+</button>
         </div>
       </td>
-      <td>¥${(item.price * item.quantity).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })}</td>
+      <td>
+        ¥${(item.price * item.quantity).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}
+      </td>
       <td>
         <button class="remove-btn" onclick="removeFromCart('${productId}')">
           <i class="fas fa-trash"></i> Remove
