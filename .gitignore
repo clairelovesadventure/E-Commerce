@@ -1,4 +1,32 @@
-node_modules
-.*
-!/.gitignore
-!/.gitlab-ci.yml
+# Dependencies
+node_modules/
+package-lock.json
+
+# Database files (optional - uncomment if you don't want to include the database)
+# e_commerce.db
+# *.db
+# *.sqlite
+
+# Environment variables
+.env
+.env.local
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# CI/CD
+.gitlab-ci.yml
